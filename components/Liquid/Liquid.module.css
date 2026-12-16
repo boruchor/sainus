@@ -1,0 +1,42 @@
+.liquid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transform: translateY(calc(100% + 14px));
+  transition: transform 1.5s cubic-bezier(0.25, 0.7, 0.25, 1);
+}
+
+.liquid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--liquid, var(--sky));
+}
+
+/* the rippling edge of the water */
+.liquid::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -13px;
+  height: 14px;
+  background: var(--liquid, var(--sky));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M0 8C10 0 20 0 30 8S50 16 60 8V14H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 60px 14px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M0 8C10 0 20 0 30 8S50 16 60 8V14H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 60px 14px;
+  animation: crest 2.8s linear infinite;
+}
+
+:global([data-liquid]):hover .liquid,
+:global([data-liquid]):focus-visible .liquid {
+  transform: none;
+}
+
+@keyframes crest {
+  to {
+    -webkit-mask-position: 60px 0;
+    mask-position: 60px 0;
+  }
+}

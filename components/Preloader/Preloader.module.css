@@ -1,0 +1,92 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: all;
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.2%;
+  background: var(--ink);
+  transition: transform 1.05s var(--ease-io);
+}
+.top {
+  top: 0;
+}
+.bottom {
+  bottom: 0;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.9s var(--ease-io), opacity 0.5s ease 0.15s;
+}
+
+.word {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(56px, 13vw, 190px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.outline,
+.fill {
+  display: block;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(169, 205, 242, 0.28);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  color: var(--sky);
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+.count {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(20px, 2.4vw, 34px);
+  color: var(--sky);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.7s var(--ease-io), opacity 0.4s ease;
+}
+.count i {
+  font-style: normal;
+  opacity: 0.5;
+  margin-left: 2px;
+}
+
+/* leaving: panels part to the top and bottom, the word lifts out, the counter drops away */
+.root[data-phase="leaving"] {
+  pointer-events: none;
+}
+.root[data-phase="leaving"] .top {
+  transform: translateY(-101%);
+}
+.root[data-phase="leaving"] .bottom {
+  transform: translateY(101%);
+}
+.root[data-phase="leaving"] .center {
+  transform: scale(1.12);
+  opacity: 0;
+}
+.root[data-phase="leaving"] .count {
+  transform: translateY(40px);
+  opacity: 0;
+}
