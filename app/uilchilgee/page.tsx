@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import ServicesHero from "@/components/ServicesHero/ServicesHero";
 import Services from "@/components/Services/Services";
 import Gallery from "@/components/Gallery/Gallery";
+import Footer from "@/components/Footer/Footer";
 
 export const metadata: Metadata = {
   title: "Үйлчилгээ | Сайн ус",
@@ -18,6 +19,7 @@ export default function UilchilgeePage() {
         <ServicesHero contactHref="/#contact" />
         <Services contactHref="/#contact" />
         <Gallery contactHref="/#contact" />
+        <Footer />
       </main>
     </>
   );
