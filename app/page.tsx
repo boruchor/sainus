@@ -18,7 +18,7 @@ export default function Page() {
             Цэвэр усны шийдлийг эх үүсвэрээс хэрэглээ хүртэл цогцоор нь хүргэнэ.
             Гүний худаг, усны нөөцийн сав, шүүлтүүрийн систем болон ариутгалын
             үйлчилгээг таны хэрэгцээнд тохируулан санал болгоно.
-            <a className={styles.link} href="#services">
+            <a className={styles.link} href="/uilchilgee">
               Үйлчилгээтэй танилцах <span aria-hidden="true">↗</span>
             </a>
           </p>

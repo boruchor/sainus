@@ -161,11 +161,6 @@ export default function Hero() {
     };
   }, []);
 
-  const scrollDown = (e: React.MouseEvent) => {
-    e.preventDefault();
-    window.scrollTo({ top: window.innerHeight * 0.96, behavior: "smooth" });
-  };
-
   let n = 0;
 
   return (
@@ -258,14 +253,14 @@ export default function Hero() {
               </span>
             </a>
 
-            <a href="#services" className={styles.ghost} data-roll="">
+            <a href="/uilchilgee" className={styles.ghost} data-roll="">
               <Roll text="Үйлчилгээ үзэх" />
             </a>
           </div>
         </div>
       </div>
 
-      <a href="#services" className={styles.cue} data-liquid="" aria-label="Доош" onClick={scrollDown}>
+      <a href="/uilchilgee" className={styles.cue} data-liquid="" aria-label="Доош">
         <Liquid />
         <span className={styles.cueIcon} aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -278,7 +273,7 @@ export default function Hero() {
         {SERVICES.map((s, i) => (
           <li key={s.title} className={styles.service} style={{ "--i": i } as React.CSSProperties}>
             <a
-              href="#services"
+              href="/uilchilgee"
               className={styles.card}
               data-liquid=""
               onPointerEnter={(e) => {

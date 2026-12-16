@@ -6,7 +6,7 @@ import Roll from "@/components/Roll/Roll";
 import styles from "./Footer.module.css";
 
 const MENU = [
-  { href: "#services", label: "Үйлчилгээ" },
+  { href: "/uilchilgee", label: "Үйлчилгээ" },
   { href: "#projects", label: "Төсөл" },
   { href: "#about", label: "Бидний тухай" },
   { href: "#contact", label: "Холбоо барих" },
@@ -238,7 +238,7 @@ export default function Footer() {
           <ul className={styles.list}>
             {SERVICES.map((s) => (
               <li key={s}>
-                <a href="#services" className={styles.link} data-roll="">
+                <a href="/uilchilgee" className={styles.link} data-roll="">
                   <Roll text={s} />
                 </a>
               </li>

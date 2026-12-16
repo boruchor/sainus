@@ -6,7 +6,7 @@ import Roll from "@/components/Roll/Roll";
 import styles from "./Navbar.module.css";
 
 const LINKS = [
-  { href: "#services", label: "Үйлчилгээ" },
+  { href: "/uilchilgee", label: "Үйлчилгээ" },
   { href: "#projects", label: "Төсөл" },
   { href: "#about", label: "Бидний тухай" },
   { href: "#contact", label: "Холбоо барих" },
