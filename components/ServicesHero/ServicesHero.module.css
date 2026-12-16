@@ -1,0 +1,405 @@
+.hero {
+  --wave-h: clamp(40px, 6vw, 88px);
+  --wavepat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 160 40'%3E%3Cpath d='M0 20Q40 0 80 20T160 20' fill='none' stroke='rgba(169,205,242,0.1)' stroke-width='14'/%3E%3C/svg%3E");
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: max(78svh, 580px);
+  padding: calc(var(--nav-h) + 40px) var(--pad) calc(var(--wave-h) + 70px);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 14% 42%, rgba(11, 17, 72, 0.7), rgba(11, 17, 72, 0) 65%),
+    radial-gradient(40% 50% at 88% 18%, rgba(169, 205, 242, 0.28), rgba(169, 205, 242, 0) 70%);
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--wavepat), var(--wavepat);
+  background-size:
+    160px 40px,
+    320px 80px;
+  background-position:
+    0 0,
+    0 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 5%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 5%, #000 100%);
+  animation: patDrift 22s linear infinite;
+}
+@keyframes patDrift {
+  to {
+    background-position:
+      160px 0,
+      -320px 0;
+  }
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bubble {
+  position: absolute;
+  bottom: -14%;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(247, 251, 255, 0.6) 0,
+    rgba(169, 205, 242, 0.2) 34%,
+    rgba(169, 205, 242, 0.06) 68%,
+    rgba(169, 205, 242, 0.14) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(169, 205, 242, 0.28);
+  animation: bubbleRise var(--dur) linear var(--delay) infinite backwards;
+}
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(14px, -30vh, 0);
+  }
+  50% {
+    transform: translate3d(-10px, -60vh, 0);
+  }
+  75% {
+    transform: translate3d(12px, -90vh, 0);
+  }
+  100% {
+    transform: translate3d(0, -125vh, 0);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(18px, 2.4vw, 32px);
+  font-size: 15px;
+  color: var(--sky);
+  animation: fadeDown 1s var(--ease-out) 0.2s backwards paused;
+}
+.hero[data-in="true"] .crumbs {
+  animation-play-state: running;
+}
+.crumbs a {
+  transition: color 0.4s ease;
+}
+.crumbs a:hover {
+  color: var(--white);
+}
+.crumbs span[aria-current] {
+  color: var(--white);
+}
+@keyframes fadeDown {
+  from {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 184px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.line {
+  display: block;
+  padding-bottom: 0.14em;
+  clip-path: inset(-0.4em -0.2em 0 -0.2em);
+}
+.lineA {
+  font-weight: 260;
+  color: var(--mist);
+}
+.lineB {
+  font-weight: 640;
+  color: var(--white);
+  margin-top: -0.08em;
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.char {
+  display: inline-block;
+  animation: charRise 1.1s var(--ease-out) calc(0.25s + var(--i) * 32ms) backwards paused;
+}
+.hero[data-in="true"] .char {
+  animation-play-state: running;
+}
+@keyframes charRise {
+  from {
+    transform: translateY(118%) rotate(9deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.lead {
+  max-width: 34em;
+  margin: clamp(14px, 2vw, 26px) 0 0;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.45;
+  color: var(--sky);
+  clip-path: inset(0 0 0 0);
+  animation: wipe 1.2s var(--ease-out) 0.9s backwards paused;
+}
+.hero[data-in="true"] .lead {
+  animation-play-state: running;
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-36px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(26px, 3.6vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pills li {
+  animation: fromRight 1.1s var(--ease-out) calc(1.1s + var(--i) * 90ms) backwards paused;
+}
+.hero[data-in="true"] .pills li {
+  animation-play-state: running;
+}
+.pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px 9px 9px;
+  border-radius: 999px;
+  background: rgba(11, 17, 72, 0.5);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(169, 205, 242, 0.3);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.5s ease 0.08s;
+}
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--sky);
+  transform: translateY(101%);
+  transition: transform 0.6s var(--ease-out);
+}
+.pill:hover,
+.pill:focus-visible {
+  color: var(--ink);
+}
+.pill:hover::before,
+.pill:focus-visible::before {
+  transform: none;
+}
+.pillNum {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(169, 205, 242, 0.2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(20px, 2.4vw, 36px);
+  margin-top: clamp(22px, 3vw, 40px);
+}
+
+.primary {
+  --liquid: var(--sky);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  height: 62px;
+  padding: 0 8px 0 30px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 560;
+  animation: fromRight 1.2s var(--ease-out) 1.5s backwards paused;
+}
+.hero[data-in="true"] .primary {
+  animation-play-state: running;
+}
+.primaryLabel {
+  position: relative;
+}
+.primaryIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  overflow: hidden;
+  transition: background-color 0.7s ease 0.1s;
+}
+.primaryIcon svg {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.8s var(--ease-out);
+}
+.arrowIn {
+  transform: translateX(-190%);
+}
+.primary:hover .arrowOut,
+.primary:focus-visible .arrowOut {
+  transform: translateX(190%);
+}
+.primary:hover .arrowIn,
+.primary:focus-visible .arrowIn {
+  transform: none;
+  transition-delay: 0.1s;
+}
+.primary:hover .primaryIcon,
+.primary:focus-visible .primaryIcon {
+  background: var(--ink);
+}
+
+.ghost {
+  padding: 12px 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--sky);
+  transition: color 0.5s ease;
+  animation: fromRight 1.2s var(--ease-out) 1.65s backwards paused;
+}
+.hero[data-in="true"] .ghost {
+  animation-play-state: running;
+}
+.ghost:hover {
+  color: var(--white);
+}
+
+@keyframes fromRight {
+  from {
+    transform: translateX(90px);
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.waves {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--wave-h);
+  pointer-events: none;
+  overflow: hidden;
+  animation: wavesIn 1.4s var(--ease-out) 0.6s backwards paused;
+}
+.hero[data-in="true"] .waves {
+  animation-play-state: running;
+}
+@keyframes wavesIn {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  display: block;
+  animation: drift 16s linear infinite;
+}
+.waveBack {
+  fill: var(--sky);
+  opacity: 0.95;
+  height: 88%;
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+.waveFront {
+  fill: var(--mist);
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before {
+    animation: none !important;
+  }
+}
