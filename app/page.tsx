@@ -4,6 +4,9 @@ import Preloader from "@/components/Preloader/Preloader";
 import Services from "@/components/Services/Services";
 import Footer from "@/components/Footer/Footer";
 import Gallery from "@/components/Gallery/Gallery";
+import Partners from "@/components/Partners/Partners";
+import Clients from "@/components/Clients/Clients";
+import Labs from "@/components/Labs/Labs";
 import styles from "./page.module.css";
 
 export default function Page() {
@@ -25,6 +28,9 @@ export default function Page() {
         </section>
         <Services />
         <Gallery />
+        <Partners />
+        <Clients />
+        <Labs />
         <Footer />
       </main>
     </>

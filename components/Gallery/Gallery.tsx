@@ -17,11 +17,26 @@ type Item = {
   tint?: string;
 };
 
+const DIR = "/uilchilgee";
+const CLEAN = "Усны нөөцийн сав цэвэрлэгээ ариутгал";
+
+// Order here = order in the lightbox
 const ITEMS: Item[] = [
-  { key: "frp", src: "/frp.png", title: "FRP усны нөөцийн сав", tag: "Нөөцийн сав" },
+  {
+    key: "modular",
+    src: `${DIR}/modular_sav.png`,
+    title: "Угсармал усны нөөцийн сав",
+    tag: "Нөөцийн сав",
+  },
+  {
+    key: "drill",
+    src: `${DIR}/guni_hudag.png`,
+    title: "Гүний худаг ухах",
+    tag: "Гүний худаг",
+  },
   {
     key: "grp",
-    src: "/grp.png",
+    src: `${DIR}/grp.jpg`,
     title: "GRP усны нөөцийн сав",
     tag: "Нөөцийн сав",
     prod: true,
@@ -30,47 +45,92 @@ const ITEMS: Item[] = [
   },
   {
     key: "nerjin",
-    src: "/nerjin.jpg",
+    src: `${DIR}/nerjin.jpg`,
     title: "Нержин усны нөөцийн сав",
     tag: "Нөөцийн сав",
     prod: true,
     ghost: "Нержин",
-    gs: "7.4vw",
-    tint: "var(--sky)",
-  },
-  { key: "usni2", src: "/usni_nuuts_2.png", title: "Усны нөөцийн сав цэвэрлэгээ ариутгал", tag: "Ариутгал" },
-  { key: "usni1", src: "/usni_nuuts_1.jpg", title: "Усны нөөцийн сав цэвэрлэгээ ариутгал", tag: "Ариутгал" },
-  { key: "vild", src: "/vildvering_us.jpg", title: "Үйлдвэрийн ус цэвэршүүлэх шүүлтүүрийн систем", tag: "Шүүлтүүр" },
-  { key: "shatlalt", src: "/3_shatlalt.jpg", title: "3 шатлалт шүүлтүүрийн систем", tag: "Шүүлтүүр" },
-  { key: "shv1", src: "/shvvltvr_1.jpg", title: "Ахуйн зориулалттай шүүлтүүр", tag: "Шүүлтүүр" },
-  {
-    key: "shv2",
-    src: "/shvvltvr_2.jpg",
-    title: "Ахуйн зориулалттай шүүлтүүр",
-    tag: "Шүүлтүүр",
-    prod: true,
+    gs: "6vw",
     tint: "var(--sky)",
   },
   {
-    key: "shv3",
-    src: "/shvvltvr_3.jpg",
-    title: "Ахуйн зориулалттай шүүлтүүр",
+    key: "shv5",
+    src: `${DIR}/shvvltvr_5.jpg`,
+    title: "5 шатлалт шүүлтүүр",
     tag: "Шүүлтүүр",
     prod: true,
+    ghost: "5 шат",
+    gs: "7vw",
     tint: "var(--mist)",
+  },
+  {
+    key: "usnii",
+    src: `${DIR}/usnii_sav.jpg`,
+    title: "Усны нөөцийн сав",
+    tag: "Нөөцийн сав",
+  },
+  {
+    key: "clean1",
+    src: `${DIR}/tseverlegee_1.jpg`,
+    title: CLEAN,
+    tag: "Ариутгал",
+  },
+  {
+    key: "factory",
+    src: `${DIR}/vildveriin.jpg`,
+    title: "Үйлдвэрийн ус цэвэршүүлэх шүүлтүүрийн систем",
+    tag: "Шүүлтүүр",
+  },
+  {
+    key: "clean2",
+    src: `${DIR}/tseverlegee_2.webp`,
+    title: CLEAN,
+    tag: "Ариутгал",
+  },
+  {
+    key: "frp",
+    src: `${DIR}/frp.png`,
+    title: "FRP усны нөөцийн сав",
+    tag: "Нөөцийн сав",
+  },
+  {
+    key: "shat3",
+    src: `${DIR}/shvvltvr_3.jpg`,
+    title: "3 шатлалт шүүлтүүрийн систем",
+    tag: "Шүүлтүүр",
   },
 ];
 
-const LAYOUT = ["frp", "grp", "nerjin", "usni2", "usni1", "vild", "marquee", "shatlalt", "shv1", "cta", "shv2", "shv3"];
+// Each key must have a matching class in Gallery.module.css
+const LAYOUT = [
+  "modular",
+  "drill",
+  "grp",
+  "nerjin",
+  "shv5",
+  "usnii",
+  "clean1",
+  "factory",
+  "marquee",
+  "clean2",
+  "frp",
+  "shat3",
+  "cta",
+];
 const WORDS = ["FRP", "GRP", "Нержин", "Шүүлтүүр", "Ариутгал", "Гүний худаг"];
 const TITLE = ["Зургийн", "галерей"];
-const WAVE = "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
+const WAVE =
+  "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
 
 const pad = (v: number) => String(v).padStart(2, "0");
 
 type View = { i: number; x: number; y: number; dir: number; show: boolean };
 
-export default function Gallery({ contactHref = "#contact" }: { contactHref?: string }) {
+export default function Gallery({
+  contactHref = "#contact",
+}: {
+  contactHref?: string;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
@@ -114,7 +174,13 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
   const openAt = (i: number, e: React.MouseEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     closing.current = false;
-    setView({ i, x: r.left + r.width / 2, y: r.top + r.height / 2, dir: 1, show: false });
+    setView({
+      i,
+      x: r.left + r.width / 2,
+      y: r.top + r.height / 2,
+      dir: 1,
+      show: false,
+    });
   };
 
   const close = useCallback(() => {
@@ -128,14 +194,18 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
   }, []);
 
   const go = useCallback((d: number) => {
-    setView((v) => (v ? { ...v, i: (v.i + d + ITEMS.length) % ITEMS.length, dir: d } : v));
+    setView((v) =>
+      v ? { ...v, i: (v.i + d + ITEMS.length) % ITEMS.length, dir: d } : v,
+    );
   }, []);
 
   useEffect(() => {
     if (!view || view.show || closing.current) return;
     let b = 0;
     const a = requestAnimationFrame(() => {
-      b = requestAnimationFrame(() => setView((v) => (v ? { ...v, show: true } : v)));
+      b = requestAnimationFrame(() =>
+        setView((v) => (v ? { ...v, show: true } : v)),
+      );
     });
     return () => {
       cancelAnimationFrame(a);
@@ -154,7 +224,10 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
       else if (e.key === "ArrowLeft") go(-1);
     };
     window.addEventListener("keydown", onKey);
-    const t = window.setTimeout(() => closeBtn.current?.focus({ preventScroll: true }), 500);
+    const t = window.setTimeout(
+      () => closeBtn.current?.focus({ preventScroll: true }),
+      500,
+    );
     return () => {
       document.documentElement.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
@@ -165,8 +238,14 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
   const track = (e: React.PointerEvent<HTMLElement>) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
-    el.style.setProperty("--nx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-    el.style.setProperty("--ny", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    el.style.setProperty(
+      "--nx",
+      ((e.clientX - r.left) / r.width - 0.5).toFixed(3),
+    );
+    el.style.setProperty(
+      "--ny",
+      ((e.clientY - r.top) / r.height - 0.5).toFixed(3),
+    );
   };
 
   const release = (e: React.PointerEvent<HTMLElement>) => {
@@ -178,12 +257,25 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
   const active = view ? ITEMS[view.i] : null;
 
   return (
-    <section id="gallery" ref={sectionRef} className={styles.section} data-in={shown}>
+    <section
+      id="gallery"
+      ref={sectionRef}
+      className={styles.section}
+      data-in={shown}
+    >
       <div className={styles.wave} aria-hidden="true">
-        <svg className={`${styles.waveSvg} ${styles.waveBack}`} viewBox="0 0 2400 80" preserveAspectRatio="none">
+        <svg
+          className={`${styles.waveSvg} ${styles.waveBack}`}
+          viewBox="0 0 2400 80"
+          preserveAspectRatio="none"
+        >
           <path d={WAVE} />
         </svg>
-        <svg className={`${styles.waveSvg} ${styles.waveFront}`} viewBox="0 0 2400 80" preserveAspectRatio="none">
+        <svg
+          className={`${styles.waveSvg} ${styles.waveFront}`}
+          viewBox="0 0 2400 80"
+          preserveAspectRatio="none"
+        >
           <path d={WAVE} />
         </svg>
       </div>
@@ -191,11 +283,19 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
       <div className={styles.top}>
         <h2 className={styles.heading} aria-label={TITLE.join(" ")}>
           {TITLE.map((word, wi) => (
-            <span key={wi} className={`${styles.line} ${wi === 0 ? styles.lineA : styles.lineB}`} aria-hidden="true">
+            <span
+              key={wi}
+              className={`${styles.line} ${wi === 0 ? styles.lineA : styles.lineB}`}
+              aria-hidden="true"
+            >
               {Array.from(word).map((ch, ci) => {
                 const idx = c++;
                 return (
-                  <span key={ci} className={styles.char} style={{ "--i": idx } as React.CSSProperties}>
+                  <span
+                    key={ci}
+                    className={styles.char}
+                    style={{ "--i": idx } as React.CSSProperties}
+                  >
                     {ch}
                   </span>
                 );
@@ -216,7 +316,12 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
 
           if (k === "marquee") {
             return (
-              <div key={k} className={`${styles.tile} ${styles.marquee}`} style={delay} aria-hidden="true">
+              <div
+                key={k}
+                className={`${styles.tile} ${styles.marquee}`}
+                style={delay}
+                aria-hidden="true"
+              >
                 <div className={styles.track}>
                   {[0, 1].map((r) => (
                     <div key={r} className={styles.run}>
@@ -235,7 +340,13 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
 
           if (k === "cta") {
             return (
-              <a key={k} href={contactHref} className={`${styles.tile} ${styles.cta}`} style={delay} data-liquid="">
+              <a
+                key={k}
+                href={contactHref}
+                className={`${styles.tile} ${styles.cta}`}
+                style={delay}
+                data-liquid=""
+              >
                 <Liquid />
                 <span className={styles.ctaLabel}>Үнийн санал авах</span>
                 <span className={styles.ctaIcon} aria-hidden="true">
@@ -272,7 +383,11 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
                 <span
                   className={styles.ghost}
                   aria-hidden="true"
-                  style={it.gs ? ({ "--gs": it.gs } as React.CSSProperties) : undefined}
+                  style={
+                    it.gs
+                      ? ({ "--gs": it.gs } as React.CSSProperties)
+                      : undefined
+                  }
                 >
                   {it.ghost}
                 </span>
@@ -309,7 +424,12 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
           <div
             className={styles.lb}
             data-show={view.show}
-            style={{ "--lx": `${view.x}px`, "--ly": `${view.y}px` } as React.CSSProperties}
+            style={
+              {
+                "--lx": `${view.x}px`,
+                "--ly": `${view.y}px`,
+              } as React.CSSProperties
+            }
             role="dialog"
             aria-modal="true"
             aria-label={active.title}
@@ -319,7 +439,13 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
               <span className={styles.lbCount}>
                 {pad(view.i + 1)} / {pad(ITEMS.length)}
               </span>
-              <button ref={closeBtn} type="button" className={styles.lbBtn} aria-label="Хаах" onClick={close}>
+              <button
+                ref={closeBtn}
+                type="button"
+                className={styles.lbBtn}
+                aria-label="Хаах"
+                onClick={close}
+              >
                 <svg viewBox="0 0 24 24">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
@@ -353,8 +479,19 @@ export default function Gallery({ contactHref = "#contact" }: { contactHref?: st
               </button>
 
               <figure key={view.i} className={styles.lbFig} data-dir={view.dir}>
-                <div className={styles.lbImg} data-prod={active.prod ? "true" : "false"} onClick={(e) => e.stopPropagation()}>
-                  <Image src={active.src} alt={active.title} fill unoptimized sizes="90vw" className={styles.lbImgEl} />
+                <div
+                  className={styles.lbImg}
+                  data-prod={active.prod ? "true" : "false"}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Image
+                    src={active.src}
+                    alt={active.title}
+                    fill
+                    unoptimized
+                    sizes="90vw"
+                    className={styles.lbImgEl}
+                  />
                 </div>
                 <figcaption className={styles.lbCap}>
                   <span className={styles.tag}>{active.tag}</span>
