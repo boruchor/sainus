@@ -240,19 +240,6 @@ export default function Hero() {
           </div>
 
           <div className={styles.ctas}>
-            <a href="#contact" className={styles.primary} data-liquid="">
-              <Liquid />
-              <span className={styles.primaryLabel}>Үнийн санал авах</span>
-              <span className={styles.primaryIcon} aria-hidden="true">
-                <svg className={styles.arrowOut} viewBox="0 0 24 24">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-                <svg className={styles.arrowIn} viewBox="0 0 24 24">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </span>
-            </a>
-
             <a href="/uilchilgee" className={styles.ghost} data-roll="">
               <Roll text="Үйлчилгээ үзэх" />
             </a>

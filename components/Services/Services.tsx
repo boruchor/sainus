@@ -334,7 +334,7 @@ const ART: Record<string, () => React.ReactElement> = {
   clean: CleanArt,
 };
 
-export default function Services({ contactHref = "#contact" }: { contactHref?: string }) {
+export default function Services({ contactHref = "#contact" }: { contactHref?: string | null }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
   const [count, setCount] = useState({ a: 0, b: 0 });
@@ -445,7 +445,7 @@ export default function Services({ contactHref = "#contact" }: { contactHref?: s
                     const Icon = ICONS[sub.icon];
                     return (
                       <li key={sub.t}>
-                        <a href={contactHref} className={styles.sub} style={{ "--k": k } as React.CSSProperties}>
+                        <a href={contactHref ?? "/uilchilgee"} className={styles.sub} style={{ "--k": k } as React.CSSProperties}>
                           <span className={styles.subIcon} aria-hidden="true">
                             <Icon />
                           </span>
@@ -467,7 +467,7 @@ export default function Services({ contactHref = "#contact" }: { contactHref?: s
         })}
 
         <a
-          href={contactHref}
+          href={contactHref ?? "/uilchilgee"}
           className={`${styles.card} ${styles.cta}`}
           style={{ "--c": SERVICES.length } as React.CSSProperties}
           data-liquid=""
@@ -475,7 +475,7 @@ export default function Services({ contactHref = "#contact" }: { contactHref?: s
           <Liquid />
           <span className={styles.ctaTop}>Таны төсөлд тохирсон шийдэл</span>
           <span className={styles.ctaMain}>
-            <span className={styles.ctaLabel}>Үнийн санал авах</span>
+            <span className={styles.ctaLabel}>{contactHref ? "Үнийн санал авах" : "Үйлчилгээтэй танилцах"}</span>
             <span className={styles.ctaIcon} aria-hidden="true">
               <svg className={styles.arrowOut} viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Liquid from "@/components/Liquid/Liquid";
 import styles from "./Clients.module.css";
 
 type Service = "install" | "clean" | "tank";
@@ -34,7 +33,7 @@ type Filter = (typeof FILTERS)[number]["key"];
 const TITLE = ["Үйлчилгээ үзүүлдэг", "байгууллагууд"];
 const match = (i: number, f: Filter) => f === "all" || CLIENTS[i].services.includes(f);
 
-export default function Clients({ contactHref = "#contact" }: { contactHref?: string }) {
+export default function Clients() {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
   const [inView, setInView] = useState(false);
@@ -150,11 +149,6 @@ export default function Clients({ contactHref = "#contact" }: { contactHref?: st
         </ul>
       </div>
 
-      <a href={contactHref} className={styles.cta} data-liquid="">
-        <Liquid />
-        <span>Танай байгууллагын усны савыг бид хариуцъя</span>
-        <strong>Үнийн санал авах</strong>
-      </a>
     </section>
   );
 }

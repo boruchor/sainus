@@ -52,7 +52,8 @@ const EMPTY = 112;
 const REST = 46;
 const FULL = -10;
 
-export default function Footer() {
+export default function Footer({ showContact = true }: { showContact?: boolean }) {
+  const menu = showContact ? MENU : MENU.filter((item) => item.href !== "#contact");
   const footerRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLSpanElement>(null);
@@ -182,7 +183,7 @@ export default function Footer() {
         <div className={styles.side}>
           <p className={styles.lede}>Худгаас цорго хүртэл — зураг төсөл, угсралт, засвар үйлчилгээг нэг дороос.</p>
 
-          <div className={styles.actions}>
+          {showContact && <div className={styles.actions}>
             <a href="#contact" className={styles.primary} data-liquid="">
               <Liquid />
               <span className={styles.primaryLabel}>Үнийн санал авах</span>
@@ -215,15 +216,15 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
         </div>
       </div>
 
-      <div className={styles.cols}>
+      <div className={styles.cols} data-contact={showContact}>
         <div>
           <h3 className={styles.colTitle}>Цэс</h3>
           <ul className={styles.list}>
-            {MENU.map((l) => (
+            {menu.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className={styles.link} data-roll="">
                   <Roll text={l.label} />
@@ -246,7 +247,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className={styles.contact}>
+        {showContact && <div className={styles.contact}>
           <h3 className={styles.colTitle}>Холбоо барих</h3>
           <ul className={styles.list}>
             <li>
@@ -262,7 +263,7 @@ export default function Footer() {
             <li className={styles.plain}>{CONTACT.address}</li>
             <li className={styles.plain}>{CONTACT.hours}</li>
           </ul>
-        </div>
+        </div>}
       </div>
 
       <div className={styles.legal}>

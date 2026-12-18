@@ -129,7 +129,7 @@ type View = { i: number; x: number; y: number; dir: number; show: boolean };
 export default function Gallery({
   contactHref = "#contact",
 }: {
-  contactHref?: string;
+  contactHref?: string | null;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -340,24 +340,30 @@ export default function Gallery({
 
           if (k === "cta") {
             return (
-              <a
-                key={k}
-                href={contactHref}
-                className={`${styles.tile} ${styles.cta}`}
-                style={delay}
-                data-liquid=""
-              >
-                <Liquid />
-                <span className={styles.ctaLabel}>Үнийн санал авах</span>
-                <span className={styles.ctaIcon} aria-hidden="true">
-                  <svg className={styles.arrowOut} viewBox="0 0 24 24">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                  <svg className={styles.arrowIn} viewBox="0 0 24 24">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
+              contactHref ? (
+                <a
+                  key={k}
+                  href={contactHref}
+                  className={`${styles.tile} ${styles.cta}`}
+                  style={delay}
+                  data-liquid=""
+                >
+                  <Liquid />
+                  <span className={styles.ctaLabel}>Үнийн санал авах</span>
+                  <span className={styles.ctaIcon} aria-hidden="true">
+                    <svg className={styles.arrowOut} viewBox="0 0 24 24">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                    <svg className={styles.arrowIn} viewBox="0 0 24 24">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </a>
+              ) : (
+                <div key={k} className={`${styles.tile} ${styles.cta}`} style={delay}>
+                  <span className={styles.ctaLabel}>Сайн ус</span>
+                </div>
+              )
             );
           }
 

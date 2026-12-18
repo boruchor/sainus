@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       <Preloader />
-      <Navbar />
+      <Navbar showContact={false} />
       <main>
         <Hero />
         <section className={styles.intro} aria-label="Танилцуулга">
@@ -26,12 +26,12 @@ export default function Page() {
             </a>
           </p>
         </section>
-        <Services />
-        <Gallery />
+        <Services contactHref={null} />
+        <Gallery contactHref={null} />
         <Partners />
         <Clients />
         <Labs />
-        <Footer />
+        <Footer showContact={false} />
       </main>
     </>
   );

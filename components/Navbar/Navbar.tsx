@@ -16,11 +16,12 @@ const BRAND = "Сайн ус";
 // five identical periods of 21 units so the loop is seamless when shifted by 21
 const WAVE = "M-35 22" + "c3.5-3 7-3 10.5 0s7 3 10.5 0".repeat(5) + "V40H-35Z";
 
-export default function Navbar() {
+export default function Navbar({ showContact = true }: { showContact?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [dot, setDot] = useState({ x: 0, w: 0, on: false, snap: true });
+  const links = showContact ? LINKS : LINKS.filter((link) => link.href !== "#contact");
 
   const navRef = useRef<HTMLUListElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -131,7 +132,7 @@ export default function Navbar() {
               className={styles.list}
               onPointerLeave={() => setDot((d) => ({ ...d, on: false }))}
             >
-              {LINKS.map((l, i) => (
+              {links.map((l, i) => (
                 <li key={l.href} className={styles.item} style={{ "--i": i } as React.CSSProperties}>
                   <a
                     href={l.href}
@@ -155,10 +156,12 @@ export default function Navbar() {
           </nav>
 
           <div className={styles.actions}>
-            <a href="#contact" className={styles.cta} data-liquid="">
-              <Liquid />
-              <span className={styles.ctaLabel}>Үнийн санал</span>
-            </a>
+            {showContact && (
+              <a href="#contact" className={styles.cta} data-liquid="">
+                <Liquid />
+                <span className={styles.ctaLabel}>Үнийн санал</span>
+              </a>
+            )}
 
             <button
               ref={menuBtnRef}
@@ -183,7 +186,7 @@ export default function Navbar() {
       <div id="site-menu" className={styles.menu} data-open={open} aria-hidden={!open}>
         <div className={styles.menuInner}>
           <ul className={styles.menuList}>
-            {LINKS.map((l, i) => (
+            {links.map((l, i) => (
               <li
                 key={l.href}
                 className={styles.menuItem}
@@ -209,7 +212,7 @@ export default function Navbar() {
 
           <div className={styles.menuFoot}>
             <span>sainus.mn</span>
-            <a
+            {showContact && <a
               href="#contact"
               className={styles.menuCta}
               data-liquid=""
@@ -218,7 +221,7 @@ export default function Navbar() {
             >
               <Liquid />
               <span className={styles.menuCtaLabel}>Үнийн санал авах</span>
-            </a>
+            </a>}
           </div>
         </div>
       </div>
