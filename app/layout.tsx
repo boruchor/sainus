@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/geologica/shrp.css";
 import "@fontsource-variable/onest/wght.css";
 import "./globals.css";
 
@@ -9,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#18228a",
+  themeColor: "#161e73",
   width: "device-width",
   initialScale: 1,
 };

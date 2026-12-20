@@ -75,91 +75,23 @@
 }
 
 .mark {
-  width: 26px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   flex: none;
-  overflow: visible;
-  transition: transform 0.7s var(--ease-back);
-  animation: markIn 1.1s var(--ease-back) 0.3s backwards paused;
-}
-:global([data-ready="true"]) .mark {
-  animation-play-state: running;
-}
-.logo:hover .mark {
-  transform: rotate(-12deg) scale(1.1);
-}
-
-@keyframes markIn {
-  from {
-    transform: scale(0) rotate(-120deg);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-.markBody {
-  fill: var(--sky);
-  transition: fill 0.5s ease;
-}
-.markWave {
-  fill: var(--navy);
-  transform: translate(0, 0);
-  animation: markWave 2.4s linear infinite;
-  transition: translate 0.7s var(--ease-out), fill 0.5s ease;
-}
-.logo:hover .markWave {
-  translate: 0 -7px;
-}
-
-@keyframes markWave {
-  to {
-    transform: translateX(21px);
-  }
+  display: block;
 }
 
 .word {
   display: inline-flex;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 750;
   font-size: 22px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
   line-height: 1.2;
-  /* clip only the bottom edge so letters can rise from below and still hop upward */
-  clip-path: inset(-24px -6px 0 -6px);
+  color: var(--white);
 }
-
-.letter {
-  display: inline-block;
-  animation: letterIn 0.9s var(--ease-out) calc(0.45s + var(--i) * 50ms) backwards paused;
-}
-:global([data-ready="true"]) .letter {
-  animation-play-state: running;
-}
-.logo:hover .letter {
-  animation: hop 0.7s var(--ease-back) calc(var(--i) * 40ms);
-}
-
-@keyframes letterIn {
-  from {
-    transform: translateY(120%) rotate(8deg);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes hop {
-  0% {
-    transform: none;
-  }
-  35% {
-    transform: translateY(-6px);
-  }
-  100% {
-    transform: none;
-  }
+.wordAccent {
+  color: var(--sky);
 }
 
 /* ───────── links ───────── */
@@ -358,11 +290,11 @@
 .header[data-open="true"] .logo {
   color: var(--ink);
 }
-.header[data-open="true"] .markBody {
-  fill: var(--navy);
+.header[data-open="true"] .word {
+  color: var(--ink);
 }
-.header[data-open="true"] .markWave {
-  fill: var(--mist);
+.header[data-open="true"] .wordAccent {
+  color: var(--azure);
 }
 .header[data-open="true"] .burger {
   background: var(--ink);

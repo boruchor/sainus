@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Liquid from "@/components/Liquid/Liquid";
 import Roll from "@/components/Roll/Roll";
+import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Navbar.module.css";
 
 const LINKS = [
@@ -12,9 +13,7 @@ const LINKS = [
   { href: "#contact", label: "Холбоо барих" },
 ];
 
-const BRAND = "Сайн ус";
-// five identical periods of 21 units so the loop is seamless when shifted by 21
-const WAVE = "M-35 22" + "c3.5-3 7-3 10.5 0s7 3 10.5 0".repeat(5) + "V40H-35Z";
+const BRAND = "Sainus";
 
 export default function Navbar({ showContact = true }: { showContact?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -100,29 +99,9 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
       >
         <div className={styles.bar}>
           <a href="#top" className={styles.logo} aria-label={BRAND} onClick={() => setOpen(false)}>
-            <svg className={styles.mark} viewBox="0 0 28 34" aria-hidden="true">
-              <defs>
-                <clipPath id="drop">
-                  <path d="M14 1.5C14 1.5 3.5 13.6 3.5 21a10.5 10.5 0 0 0 21 0C24.5 13.6 14 1.5 14 1.5Z" />
-                </clipPath>
-              </defs>
-              <path
-                className={styles.markBody}
-                d="M14 1.5C14 1.5 3.5 13.6 3.5 21a10.5 10.5 0 0 0 21 0C24.5 13.6 14 1.5 14 1.5Z"
-              />
-              <g clipPath="url(#drop)">
-                <path
-                  className={styles.markWave}
-                  d={WAVE}
-                />
-              </g>
-            </svg>
+            <BrandMark className={styles.mark} />
             <span className={styles.word} aria-hidden="true">
-              {BRAND.split("").map((ch, i) => (
-                <span key={i} className={styles.letter} style={{ "--i": i } as React.CSSProperties}>
-                  {ch === " " ? "\u00A0" : ch}
-                </span>
-              ))}
+              <span>Sain</span><span className={styles.wordAccent}>us</span>
             </span>
           </a>
 

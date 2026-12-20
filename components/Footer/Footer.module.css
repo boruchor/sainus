@@ -348,37 +348,34 @@
 /* ───────── wordmark: an empty tank that fills with water ───────── */
 
 .mark {
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
   margin-top: clamp(20px, 3vw, 40px);
-  padding-bottom: clamp(8px, 1.4vw, 20px);
+  padding-bottom: clamp(16px, 2vw, 28px);
   user-select: none;
 }
 
-.markInner {
-  position: relative;
-  display: block;
-  width: max-content;
-  /* replaced by the exact fitted size once the script runs */
-  font-size: 18vw;
+.markIcon {
+  flex: none;
+  width: clamp(46px, 9vw, 126px);
+  height: auto;
+}
+
+.markWord {
+  display: inline-flex;
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  font-size: clamp(60px, 16vw, 220px);
+  letter-spacing: -0.065em;
+  line-height: 1;
   white-space: nowrap;
+  color: var(--white);
 }
 
-.outline {
-  display: block;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(169, 205, 242, 0.3);
-}
-
-.fill {
-  position: absolute;
-  inset: 0;
+.markAccent {
   color: var(--sky);
-  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-  pointer-events: none;
 }
 
 /* ───────── smaller screens ───────── */

@@ -28,12 +28,25 @@
   transition: transform 0.9s var(--ease-io), opacity 0.5s ease 0.15s;
 }
 
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 32px);
+  max-width: calc(100vw - 32px);
+}
+
+.brandMark {
+  flex: none;
+  width: clamp(48px, 10vw, 136px);
+  height: auto;
+}
+
 .word {
   position: relative;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(56px, 13vw, 190px);
-  letter-spacing: -0.04em;
+  font-weight: 750;
+  font-size: clamp(48px, 12.5vw, 180px);
+  letter-spacing: -0.065em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -51,8 +64,12 @@
 .fill {
   position: absolute;
   inset: 0;
-  color: var(--sky);
+  color: var(--white);
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+.accent {
+  color: var(--sky);
 }
 
 .count {

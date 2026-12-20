@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Preloader.module.css";
 
-const WORD = "Сайн ус";
 const DURATION = 1900;
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -79,11 +79,14 @@ export default function Preloader() {
       <div className={`${styles.panel} ${styles.bottom}`} />
 
       <div className={styles.center}>
-        <div className={styles.word}>
-          <span className={styles.outline}>{WORD}</span>
-          <span className={styles.fill} ref={fillRef}>
-            {WORD}
-          </span>
+        <div className={styles.lockup}>
+          <BrandMark className={styles.brandMark} />
+          <div className={styles.word}>
+            <span className={styles.outline}><span>Sain</span><span className={styles.accent}>us</span></span>
+            <span className={styles.fill} ref={fillRef}>
+              <span>Sain</span><span className={styles.accent}>us</span>
+            </span>
+          </div>
         </div>
       </div>
 

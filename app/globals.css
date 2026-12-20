@@ -1,11 +1,11 @@
 :root {
-  --ink: #0b1148;
-  --navy: #18228a;
-  --navy-2: #202fa6;
-  --azure: #3f5fd6;
-  --sky: #a9cdf2;
-  --mist: #d9eafb;
-  --white: #f7fbff;
+  --ink: #161e73;
+  --navy: #161e73;
+  --navy-2: #3157c9;
+  --azure: #3157c9;
+  --sky: #3ca7e8;
+  --mist: #d5e8fa;
+  --white: #ffffff;
 
   --font-display: "Onest Variable", system-ui, sans-serif;
   --font-ui: "Onest Variable", system-ui, sans-serif;

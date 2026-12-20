@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Liquid from "@/components/Liquid/Liquid";
 import Roll from "@/components/Roll/Roll";
+import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Footer.module.css";
 
 const MENU = [
@@ -13,6 +14,7 @@ const MENU = [
 ];
 
 const SERVICES = ["Гүний худаг", "Усны нөөцийн сав", "Усны шүүлтүүр", "Ариутгал халдваргүйтгэл"];
+const WAVE = "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
 
 // placeholders: replace with the real details
 const CONTACT = {
@@ -42,33 +44,14 @@ const SOCIALS = [
   },
 ];
 
-const WORD = "Сайн ус";
-
-// same wave as the hero, drawn twice so shifting by half is seamless
-const WAVE = "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
-
-// water line of the wordmark, in percent from its top edge
-const EMPTY = 112;
-const REST = 46;
-const FULL = -10;
-
 export default function Footer({ showContact = true }: { showContact?: boolean }) {
   const menu = showContact ? MENU : MENU.filter((item) => item.href !== "#contact");
   const footerRef = useRef<HTMLElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLSpanElement>(null);
-  const fillRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const footer = footerRef.current;
-    const box = boxRef.current;
-    const inner = innerRef.current;
-    const fill = fillRef.current;
-    if (!footer || !box || !inner || !fill) return;
+    if (!footer) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    /* the headline rises once, when the footer first comes into view */
     const reveal = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -79,81 +62,8 @@ export default function Footer({ showContact = true }: { showContact?: boolean }
     );
     reveal.observe(footer);
 
-    /* scale the wordmark so it spans the full width of the page */
-    const fit = () => {
-      const w = inner.getBoundingClientRect().width;
-      if (!w) return;
-      const fs = parseFloat(getComputedStyle(inner).fontSize);
-      inner.style.fontSize = `${((fs * box.clientWidth) / w) * 0.995}px`;
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(box);
-    document.fonts?.ready.then(fit);
-
-    /* the wordmark is a tank: water rises when it scrolls into view and floods on hover */
-    let level = EMPTY;
-    let target = EMPTY;
-    let raf = 0;
-    let inView = false;
-    let hover = false;
-
-    const paint = (now: number) => {
-      const amp = 2.4 + Math.min(Math.abs(target - level), 40) * 0.07;
-      const pts: string[] = [];
-      for (let i = 0; i <= 32; i++) {
-        const y = level + Math.sin(i * 0.72 + now * 0.0026) * amp;
-        pts.push(`${((i / 32) * 100).toFixed(2)}% ${y.toFixed(2)}%`);
-      }
-      fill.style.clipPath = `polygon(${pts.join(",")},100% 100%,0 100%)`;
-    };
-
-    const loop = (now: number) => {
-      level += (target - level) * 0.04;
-      paint(now);
-      raf = requestAnimationFrame(loop);
-    };
-
-    const aim = () => {
-      target = !inView ? EMPTY : hover ? FULL : REST;
-      if (reduce) {
-        level = target;
-        paint(0);
-      }
-    };
-
-    const water = new IntersectionObserver(
-      ([e]) => {
-        inView = e.isIntersecting;
-        cancelAnimationFrame(raf);
-        if (!inView) level = EMPTY;
-        aim();
-        if (reduce) return;
-        if (inView) raf = requestAnimationFrame(loop);
-        else paint(0);
-      },
-      { threshold: 0.3 },
-    );
-    water.observe(box);
-
-    const enter = () => {
-      hover = true;
-      aim();
-    };
-    const leave = () => {
-      hover = false;
-      aim();
-    };
-    box.addEventListener("pointerenter", enter);
-    box.addEventListener("pointerleave", leave);
-
     return () => {
-      cancelAnimationFrame(raf);
       reveal.disconnect();
-      water.disconnect();
-      ro.disconnect();
-      box.removeEventListener("pointerenter", enter);
-      box.removeEventListener("pointerleave", leave);
     };
   }, []);
 
@@ -278,13 +188,9 @@ export default function Footer({ showContact = true }: { showContact?: boolean }
         </button>
       </div>
 
-      <div ref={boxRef} className={styles.mark} aria-hidden="true">
-        <span ref={innerRef} className={styles.markInner}>
-          <span className={styles.outline}>{WORD}</span>
-          <span ref={fillRef} className={styles.fill}>
-            {WORD}
-          </span>
-        </span>
+      <div className={styles.mark} role="img" aria-label="Sainus">
+        <BrandMark className={styles.markIcon} />
+        <span className={styles.markWord}><span>Sain</span><span className={styles.markAccent}>us</span></span>
       </div>
     </footer>
   );
