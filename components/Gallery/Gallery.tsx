@@ -90,9 +90,8 @@ const ITEMS: Item[] = [
 ];
 
 const GROUPS = [
-  { title: "Тоног төхөөрөмж", keys: ["grp", "nerjin", "shv5"] },
-  { title: "Усны нөөцийн сав", keys: ["modular", "frp", "usnii"] },
-  { title: "Усны шүүлтүүр", keys: ["factory", "shat3"] },
+  { title: "Усны нөөцийн сав", keys: ["grp", "nerjin", "modular", "frp", "usnii"] },
+  { title: "Усны шүүлтүүр", keys: ["shv5", "factory", "shat3"] },
   { title: "Худаг ба цэвэрлэгээ", keys: ["drill", "clean1", "clean2"] },
 ];
 const ORDERED_ITEMS = GROUPS.flatMap((group) =>
@@ -227,9 +226,8 @@ export default function Gallery() {
       </div>
 
       <div className={styles.groups}>
-        {GROUPS.map((group, groupIndex) => (
+        {GROUPS.map((group) => (
           <section key={group.title} className={styles.group}>
-            {groupIndex === 1 && <h3 className={styles.projectsTitle}>Гүйцэтгэсэн ажлууд</h3>}
             <h3 className={styles.groupTitle}>{group.title}</h3>
             <div className={styles.grid}>
               {group.keys.map((key) => {
