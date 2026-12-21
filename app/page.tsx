@@ -27,7 +27,7 @@ export default function Page() {
           </p>
         </section>
         <Services contactHref={null} />
-        <Gallery contactHref={null} />
+        <Gallery />
         <Partners />
         <Clients />
         <Labs />

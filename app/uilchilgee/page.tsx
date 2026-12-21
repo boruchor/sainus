@@ -18,7 +18,7 @@ export default function UilchilgeePage() {
       <main>
         <ServicesHero contactHref="/#contact" />
         <Services contactHref="/#contact" />
-        <Gallery contactHref="/#contact" />
+        <Gallery />
         <Footer />
       </main>
     </>

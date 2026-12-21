@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import Liquid from "@/components/Liquid/Liquid";
 import styles from "./Gallery.module.css";
 
 type Item = {
@@ -12,9 +11,6 @@ type Item = {
   title: string;
   tag: string;
   prod?: boolean;
-  ghost?: string;
-  gs?: string;
-  tint?: string;
 };
 
 const DIR = "/uilchilgee";
@@ -40,8 +36,6 @@ const ITEMS: Item[] = [
     title: "GRP усны нөөцийн сав",
     tag: "Нөөцийн сав",
     prod: true,
-    ghost: "GRP",
-    tint: "var(--mist)",
   },
   {
     key: "nerjin",
@@ -49,9 +43,6 @@ const ITEMS: Item[] = [
     title: "Нержин усны нөөцийн сав",
     tag: "Нөөцийн сав",
     prod: true,
-    ghost: "Нержин",
-    gs: "6vw",
-    tint: "var(--sky)",
   },
   {
     key: "shv5",
@@ -59,9 +50,6 @@ const ITEMS: Item[] = [
     title: "5 шатлалт шүүлтүүр",
     tag: "Шүүлтүүр",
     prod: true,
-    ghost: "5 шат",
-    gs: "7vw",
-    tint: "var(--mist)",
   },
   {
     key: "usnii",
@@ -101,36 +89,20 @@ const ITEMS: Item[] = [
   },
 ];
 
-// Each key must have a matching class in Gallery.module.css
-const LAYOUT = [
-  "modular",
-  "drill",
-  "grp",
-  "nerjin",
-  "shv5",
-  "usnii",
-  "clean1",
-  "factory",
-  "marquee",
-  "clean2",
-  "frp",
-  "shat3",
-  "cta",
+const GROUPS = [
+  { title: "Тоног төхөөрөмж", keys: ["grp", "nerjin", "shv5"] },
+  { title: "Усны нөөцийн сав", keys: ["modular", "frp", "usnii"] },
+  { title: "Усны шүүлтүүр", keys: ["factory", "shat3"] },
+  { title: "Худаг ба цэвэрлэгээ", keys: ["drill", "clean1", "clean2"] },
 ];
-const WORDS = ["FRP", "GRP", "Нержин", "Шүүлтүүр", "Ариутгал", "Гүний худаг"];
-const TITLE = ["Зургийн", "галерей"];
-const WAVE =
-  "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
-
+const ORDERED_ITEMS = GROUPS.flatMap((group) =>
+  group.keys.map((key) => ITEMS.find((item) => item.key === key)!),
+);
 const pad = (v: number) => String(v).padStart(2, "0");
 
 type View = { i: number; x: number; y: number; dir: number; show: boolean };
 
-export default function Gallery({
-  contactHref = "#contact",
-}: {
-  contactHref?: string | null;
-}) {
+export default function Gallery() {
   const sectionRef = useRef<HTMLElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
@@ -195,7 +167,7 @@ export default function Gallery({
 
   const go = useCallback((d: number) => {
     setView((v) =>
-      v ? { ...v, i: (v.i + d + ITEMS.length) % ITEMS.length, dir: d } : v,
+      v ? { ...v, i: (v.i + d + ORDERED_ITEMS.length) % ORDERED_ITEMS.length, dir: d } : v,
     );
   }, []);
 
@@ -235,26 +207,8 @@ export default function Gallery({
     };
   }, [isOpen, close, go]);
 
-  const track = (e: React.PointerEvent<HTMLElement>) => {
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty(
-      "--nx",
-      ((e.clientX - r.left) / r.width - 0.5).toFixed(3),
-    );
-    el.style.setProperty(
-      "--ny",
-      ((e.clientY - r.top) / r.height - 0.5).toFixed(3),
-    );
-  };
-
-  const release = (e: React.PointerEvent<HTMLElement>) => {
-    e.currentTarget.style.setProperty("--nx", "0");
-    e.currentTarget.style.setProperty("--ny", "0");
-  };
-
   let c = 0;
-  const active = view ? ITEMS[view.i] : null;
+  const active = view ? ORDERED_ITEMS[view.i] : null;
 
   return (
     <section
@@ -263,46 +217,8 @@ export default function Gallery({
       className={styles.section}
       data-in={shown}
     >
-      <div className={styles.wave} aria-hidden="true">
-        <svg
-          className={`${styles.waveSvg} ${styles.waveBack}`}
-          viewBox="0 0 2400 80"
-          preserveAspectRatio="none"
-        >
-          <path d={WAVE} />
-        </svg>
-        <svg
-          className={`${styles.waveSvg} ${styles.waveFront}`}
-          viewBox="0 0 2400 80"
-          preserveAspectRatio="none"
-        >
-          <path d={WAVE} />
-        </svg>
-      </div>
-
       <div className={styles.top}>
-        <h2 className={styles.heading} aria-label={TITLE.join(" ")}>
-          {TITLE.map((word, wi) => (
-            <span
-              key={wi}
-              className={`${styles.line} ${wi === 0 ? styles.lineA : styles.lineB}`}
-              aria-hidden="true"
-            >
-              {Array.from(word).map((ch, ci) => {
-                const idx = c++;
-                return (
-                  <span
-                    key={ci}
-                    className={styles.char}
-                    style={{ "--i": idx } as React.CSSProperties}
-                  >
-                    {ch}
-                  </span>
-                );
-              })}
-            </span>
-          ))}
-        </h2>
+        <h2 className={styles.heading}>Зургийн галерей</h2>
 
         <div className={styles.stat}>
           <span className={styles.statNum}>{count}</span>
@@ -310,117 +226,43 @@ export default function Gallery({
         </div>
       </div>
 
-      <div className={styles.grid}>
-        {LAYOUT.map((k, n) => {
-          const delay = { "--i": n } as React.CSSProperties;
-
-          if (k === "marquee") {
-            return (
-              <div
-                key={k}
-                className={`${styles.tile} ${styles.marquee}`}
-                style={delay}
-                aria-hidden="true"
-              >
-                <div className={styles.track}>
-                  {[0, 1].map((r) => (
-                    <div key={r} className={styles.run}>
-                      {WORDS.map((w) => (
-                        <span key={w} className={styles.item}>
-                          <span className={styles.word}>{w}</span>
-                          <i className={styles.sep} />
-                        </span>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          }
-
-          if (k === "cta") {
-            return (
-              contactHref ? (
-                <a
-                  key={k}
-                  href={contactHref}
-                  className={`${styles.tile} ${styles.cta}`}
-                  style={delay}
-                  data-liquid=""
-                >
-                  <Liquid />
-                  <span className={styles.ctaLabel}>Үнийн санал авах</span>
-                  <span className={styles.ctaIcon} aria-hidden="true">
-                    <svg className={styles.arrowOut} viewBox="0 0 24 24">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                    <svg className={styles.arrowIn} viewBox="0 0 24 24">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </a>
-              ) : (
-                <div key={k} className={`${styles.tile} ${styles.cta}`} style={delay}>
-                  <span className={styles.ctaLabel}>Сайн ус</span>
-                </div>
-              )
-            );
-          }
-
-          const idx = ITEMS.findIndex((x) => x.key === k);
-          const it = ITEMS[idx];
-          const style = {
-            "--i": n,
-            ...(it.tint ? { "--tint": it.tint } : {}),
-          } as React.CSSProperties;
-
-          return (
-            <button
-              key={k}
-              type="button"
-              className={`${styles.tile} ${styles[k]} ${it.prod ? styles.prod : styles.photo}`}
-              style={style}
-              aria-label={it.title}
-              onClick={(e) => openAt(idx, e)}
-              onPointerMove={track}
-              onPointerLeave={release}
-            >
-              {it.ghost && (
-                <span
-                  className={styles.ghost}
-                  aria-hidden="true"
-                  style={
-                    it.gs
-                      ? ({ "--gs": it.gs } as React.CSSProperties)
-                      : undefined
-                  }
-                >
-                  {it.ghost}
-                </span>
-              )}
-              <span className={styles.media}>
-                <Image
-                  src={it.src}
-                  alt={it.title}
-                  fill
-                  unoptimized
-                  priority={n < 3}
-                  sizes="(max-width: 760px) 100vw, 55vw"
-                  className={styles.img}
-                />
-              </span>
-              <span className={styles.cap}>
-                <span className={styles.tag}>{it.tag}</span>
-                <span className={styles.capTitle}>{it.title}</span>
-              </span>
-              <span className={styles.zoom} aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </span>
-            </button>
-          );
-        })}
+      <div className={styles.groups}>
+        {GROUPS.map((group, groupIndex) => (
+          <section key={group.title} className={styles.group}>
+            {groupIndex === 1 && <h3 className={styles.projectsTitle}>Гүйцэтгэсэн ажлууд</h3>}
+            <h3 className={styles.groupTitle}>{group.title}</h3>
+            <div className={styles.grid}>
+              {group.keys.map((key) => {
+                const index = ORDERED_ITEMS.findIndex((item) => item.key === key);
+                const item = ORDERED_ITEMS[index];
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`${styles.tile} ${item.prod ? styles.prod : styles.photo}`}
+                    aria-label={item.title}
+                    onClick={(e) => openAt(index, e)}
+                  >
+                    <span className={styles.media}>
+                      <Image
+                        src={item.src}
+                        alt=""
+                        fill
+                        unoptimized
+                        sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
+                        className={styles.img}
+                      />
+                    </span>
+                    <span className={styles.cap}>
+                      <span className={styles.tag}>{item.tag}</span>
+                      <span className={styles.capTitle}>{item.title}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </div>
 
       {mounted &&
