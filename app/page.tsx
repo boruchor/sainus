@@ -5,7 +5,7 @@ import Services from "@/components/Services/Services";
 import Footer from "@/components/Footer/Footer";
 import Gallery from "@/components/Gallery/Gallery";
 import Partners from "@/components/Partners/Partners";
-import Clients from "@/components/Clients/Clients";
+import { CompanyAbout, Projects, PartnerList, FAQ, Contact } from "@/components/CompanyContent/CompanyContent";
 import Labs from "@/components/Labs/Labs";
 import styles from "./page.module.css";
 
@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       <Preloader />
-      <Navbar showContact={false} />
+      <Navbar />
       <main>
         <Hero />
         <section className={styles.intro} aria-label="Танилцуулга">
@@ -27,11 +27,15 @@ export default function Page() {
           </p>
         </section>
         <Services contactHref={null} />
+        <CompanyAbout />
+        <Projects />
         <Gallery />
         <Partners />
-        <Clients />
+        <PartnerList />
         <Labs />
-        <Footer showContact={false} />
+        <FAQ />
+        <Contact />
+        <Footer />
       </main>
     </>
   );

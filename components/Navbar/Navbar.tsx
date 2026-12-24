@@ -7,9 +7,9 @@ import styles from "./Navbar.module.css";
 
 const LINKS = [
   { href: "/uilchilgee", label: "Үйлчилгээ" },
-  { href: "#projects", label: "Төсөл" },
-  { href: "#about", label: "Бидний тухай" },
-  { href: "#contact", label: "Холбоо барих" },
+  { href: "/#projects", label: "Төсөл" },
+  { href: "/#about", label: "Бидний тухай" },
+  { href: "/#contact", label: "Холбоо барих" },
 ];
 
 const BRAND = "Sainus.mn";
@@ -19,7 +19,7 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [dot, setDot] = useState({ x: 0, w: 0, on: false, snap: true });
-  const links = showContact ? LINKS : LINKS.filter((link) => link.href !== "#contact");
+  const links = showContact ? LINKS : LINKS.filter((link) => link.href !== "/#contact");
 
   const navRef = useRef<HTMLUListElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -97,7 +97,7 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
         data-open={open}
       >
         <div className={styles.bar}>
-          <a href="#top" className={styles.logo} aria-label={BRAND} onClick={() => setOpen(false)}>
+          <a href="/#top" className={styles.logo} aria-label={BRAND} onClick={() => setOpen(false)}>
             <img className={styles.logoDark} src="/logo/svg/sainus-logo-for-dark-backgrounds.svg" alt="" />
             <img className={styles.logoLight} src="/logo/svg/sainus-logo-for-light-backgrounds.svg" alt="" />
           </a>
@@ -133,7 +133,7 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
 
           <div className={styles.actions}>
             {showContact && (
-              <a href="#contact" className={styles.cta} data-liquid="">
+              <a href="/#contact" className={styles.cta} data-liquid="">
                 <Liquid />
                 <span className={styles.ctaLabel}>Үнийн санал</span>
               </a>
@@ -189,7 +189,7 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
           <div className={styles.menuFoot}>
             <span>sainus.mn</span>
             {showContact && <a
-              href="#contact"
+              href="/#contact"
               className={styles.menuCta}
               data-liquid=""
               tabIndex={open ? 0 : -1}

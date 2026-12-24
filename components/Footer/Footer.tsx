@@ -7,44 +7,23 @@ import styles from "./Footer.module.css";
 
 const MENU = [
   { href: "/uilchilgee", label: "Үйлчилгээ" },
-  { href: "#projects", label: "Төсөл" },
-  { href: "#about", label: "Бидний тухай" },
-  { href: "#contact", label: "Холбоо барих" },
+  { href: "/#projects", label: "Төсөл" },
+  { href: "/#about", label: "Бидний тухай" },
+  { href: "/#contact", label: "Холбоо барих" },
 ];
 
 const SERVICES = ["Гүний худаг", "Усны нөөцийн сав", "Усны шүүлтүүр", "Ариутгал халдваргүйтгэл"];
 const WAVE = "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
 
-// placeholders: replace with the real details
 const CONTACT = {
-  phone: "+976 7700 0000",
-  tel: "+97677000000",
-  email: "info@sainus.mn",
-  address: "Улаанбаатар хот, Монгол улс",
-  hours: "Даваа–Баасан 09:00–18:00",
+  phone: "+976 8811 3890",
+  tel: "+97688113890",
+  email: "info@irmuunbarmat.mn",
+  address: "Улаанбаатар хот, Баянзүрх дүүрэг 12 дугаар хороо, Смарт моторс барилгын 301 тоот",
 };
 
-const SOCIALS = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/",
-    icon: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/",
-    icon: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4Z" />
-        <path d="M17.5 6.5h.01" />
-      </>
-    ),
-  },
-];
-
 export default function Footer({ showContact = true }: { showContact?: boolean }) {
-  const menu = showContact ? MENU : MENU.filter((item) => item.href !== "#contact");
+  const menu = showContact ? MENU : MENU.filter((item) => item.href !== "/#contact");
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -106,25 +85,7 @@ export default function Footer({ showContact = true }: { showContact?: boolean }
               </span>
             </a>
 
-            <ul className={styles.socials}>
-              {SOCIALS.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    className={styles.social}
-                    data-liquid=""
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                  >
-                    <Liquid />
-                    <svg className={styles.socialIcon} viewBox="0 0 24 24" aria-hidden="true">
-                      {s.icon}
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
+
           </div>}
         </div>
       </div>
@@ -170,7 +131,7 @@ export default function Footer({ showContact = true }: { showContact?: boolean }
               </a>
             </li>
             <li className={styles.plain}>{CONTACT.address}</li>
-            <li className={styles.plain}>{CONTACT.hours}</li>
+            <li><a href="tel:+97670087009" className={styles.link}>+976 7008 7009</a></li>
           </ul>
         </div>}
       </div>
