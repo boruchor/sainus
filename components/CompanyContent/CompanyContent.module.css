@@ -51,6 +51,15 @@ details[open] .plus::after { transform: rotate(0); }
 .request label { display: grid; gap: 6px; font-size: 14px; margin-bottom: 12px; }
 .request input, .request select, .request textarea { width: 100%; border: 1px solid #a5bddd; border-radius: 12px; padding: 12px; font: inherit; background: var(--white); color: var(--ink); }
 .request button { background: var(--sky); color: var(--ink); border-radius: 999px; padding: 12px 20px; font-weight: 600; }
+.centered .wrap h2 { margin-left: auto; margin-right: auto; text-align: center; }
+.centered .wrap .contactHeading { font-size: clamp(22px, 2.5vw, 38px); max-width: 36ch; line-height: 1.2; margin-bottom: 16px; }
+.centered .wrap > p, .centered .wrap > strong { display: block; margin-left: auto; margin-right: auto; text-align: center; }
+.centered .faq, .centered .request { margin-left: auto; margin-right: auto; }
+.centered .contact { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); justify-content: center; justify-items: center; align-items: center; gap: 10px; }
+.centered .contact a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; text-align: center; }
+.contact .phone { background: var(--sky); color: var(--ink); border-color: var(--sky); font-size: clamp(17px, 1.7vw, 24px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.contact .email { grid-column: 1 / -1; justify-self: center; font-size: clamp(16px, 1.6vw, 22px); font-weight: 600; overflow-wrap: anywhere; max-width: 100%; }
+.contact a:hover, .contact a:focus-visible { background: var(--white); color: var(--ink); }
 @media (max-width: 850px) {
   .about, .projects { grid-template-columns: 1fr; }
 }

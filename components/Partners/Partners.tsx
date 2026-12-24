@@ -17,9 +17,9 @@ import styles from "./Partners.module.css";
 */
 const PARTNERS = [
   { key: "vontron", src: "/vontron.jpg", name: "Vontron", tag: "Шүүлтүүр", zoom: 1.5, fix: 1, k: 1, o: 0.14, depth: 30, dur: 7.4 },
-  { key: "ewater", src: "/ewater.png", name: "Ewater", tag: "Бараа бүтээгдэхүүн", zoom: 1, fix: 1.18, k: 0.86, o: -0.12, depth: 52, dur: 6.2 },
+  { key: "ewater", src: "/ewater.PNG", name: "Ewater", tag: "Бараа бүтээгдэхүүн", zoom: 1, fix: 1.18, k: 0.86, o: -0.12, depth: 52, dur: 6.2 },
   { key: "hidrotek", src: "/hidrotek.png", name: "Hidrotek", tag: "Бараа бүтээгдэхүүн", zoom: 1, fix: 1, k: 1.1, o: 0.08, depth: 22, dur: 8.2 },
-  { key: "aoli", src: "/aoli.png", name: "Aoli", tag: "Усны насос", zoom: 1.25, fix: 1, k: 0.9, o: -0.14, depth: 46, dur: 6.8 },
+  { key: "aoli", src: "/aoli.PNG", name: "Aoli", tag: "Усны насос", zoom: 1.25, fix: 1, k: 0.9, o: -0.14, depth: 46, dur: 6.8 },
   { key: "doori", src: "/doori.jpg", name: "Doori", tag: "Нөөцийн сав", zoom: 1.6, fix: 1, k: 1, o: 0.12, depth: 34, dur: 7.8 },
 ];
 

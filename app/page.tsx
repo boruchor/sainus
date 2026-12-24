@@ -5,7 +5,13 @@ import Services from "@/components/Services/Services";
 import Footer from "@/components/Footer/Footer";
 import Gallery from "@/components/Gallery/Gallery";
 import Partners from "@/components/Partners/Partners";
-import { CompanyAbout, Projects, PartnerList, FAQ, Contact } from "@/components/CompanyContent/CompanyContent";
+import {
+  CompanyAbout,
+  Projects,
+  PartnerList,
+  FAQ,
+  Contact,
+} from "@/components/CompanyContent/CompanyContent";
 import Labs from "@/components/Labs/Labs";
 import styles from "./page.module.css";
 

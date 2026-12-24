@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import styles from "./Gallery.module.css";
+import { CATALOG } from "./catalog";
 
 type Item = {
   key: string;
@@ -18,6 +19,7 @@ const CLEAN = "Усны нөөцийн сав цэвэрлэгээ ариутг�
 
 // Order here = order in the lightbox
 const ITEMS: Item[] = [
+  ...CATALOG,
   {
     key: "modular",
     src: `${DIR}/modular_sav.png`,
@@ -90,8 +92,12 @@ const ITEMS: Item[] = [
 ];
 
 const GROUPS = [
-  { title: "Усны нөөцийн сав", keys: ["grp", "nerjin", "modular", "frp", "usnii"] },
-  { title: "Усны шүүлтүүр", keys: ["shv5", "factory", "shat3"] },
+  { title: "Усны нөөцийн сав", keys: ["grp", "nerjin", "modular", "frp", "usnii", "product-40"] },
+  { title: "Өрхийн ус цэвэршүүлэгч", keys: ["shv5", "shat3", "existing-15", "existing-16", "product-47", "product-48"] },
+  { title: "Төвлөрсөн болон үйлдвэрийн систем", keys: ["factory", "product-46", "product-50", "product-51", "product-55"] },
+  { title: "Шүүлтүүр ба мембран", keys: ["product-42", "product-44", "product-53", "product-57"] },
+  { title: "Насос, клапан ба дагалдах хэрэгсэл", keys: ["product-43", "product-45", "product-49", "product-56", "product-58", "product-59", "product-60"] },
+  { title: "Хэт ягаан туяаны халдваргүйжүүлэлт", keys: ["product-54"] },
   { title: "Худаг ба цэвэрлэгээ", keys: ["drill", "clean1", "clean2"] },
 ];
 const ORDERED_ITEMS = GROUPS.flatMap((group) =>
@@ -252,7 +258,7 @@ export default function Gallery() {
                       />
                     </span>
                     <span className={styles.cap}>
-                      <span className={styles.tag}>{item.tag}</span>
+                      <span className={styles.tag}>{item.tag === "Бүтээгдэхүүн" ? group.title : item.tag}</span>
                       <span className={styles.capTitle}>{item.title}</span>
                     </span>
                   </button>

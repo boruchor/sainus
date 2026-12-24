@@ -6,7 +6,7 @@ import styles from "./Labs.module.css";
 const LABS = [
   { src: "/erdem.jpg", name: "Шинжлэх ухааны академи", sub: "Монгол Улс" },
   {
-    src: "/us_suvag.png",
+    src: "/media/brands/water-utility.png",
     name: "Усны төв лаборатори",
     sub: "Ус сувгийн удирдах газар, Улаанбаатар",
   },
