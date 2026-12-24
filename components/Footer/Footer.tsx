@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Liquid from "@/components/Liquid/Liquid";
 import Roll from "@/components/Roll/Roll";
-import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Footer.module.css";
 
 const MENU = [
@@ -188,9 +187,8 @@ export default function Footer({ showContact = true }: { showContact?: boolean }
         </button>
       </div>
 
-      <div className={styles.mark} role="img" aria-label="Sainus">
-        <BrandMark className={styles.markIcon} />
-        <span className={styles.markWord}><span>Sain</span><span className={styles.markAccent}>us</span></span>
+      <div className={styles.mark}>
+        <img className={styles.footerLogo} src="/logo/svg/sainus-logo-for-dark-backgrounds.svg" alt="Sainus.mn" />
       </div>
     </footer>
   );

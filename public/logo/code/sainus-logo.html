@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Sainus.mn logo, HTML and CSS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&display=swap">
+<style>
+  /* ---- Copy from here: Sainus logo styles ---- */
+  .sainus-logo {
+    --mark: 40px;                 /* change this to resize the whole logo */
+    --name: #FFFFFF;              /* "Sain" */
+    --accent: #3BA6EC;            /* "us.mn" */
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--mark) * 0.32);
+    text-decoration: none;
+  }
+  .sainus-logo svg { width: var(--mark); height: var(--mark); flex-shrink: 0; display: block; }
+  .sainus-logo__text {
+    font-family: Manrope, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: calc(var(--mark) * 0.82);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--name);
+    white-space: nowrap;
+  }
+  .sainus-logo__text span { color: var(--accent); }
+
+  .sainus-logo--light   { --name: #141B7E; --accent: #2F6FE0; }  /* on white */
+  .sainus-logo--white   { --name: #FFFFFF; --accent: #FFFFFF; }  /* one colour */
+  .sainus-logo--stacked { flex-direction: column; gap: calc(var(--mark) * 0.18); }
+  .sainus-logo--stacked .sainus-logo__text { font-size: calc(var(--mark) * 0.55); }
+  /* ---- to here ---- */
+
+  /* demo page only */
+  body { margin: 0; font-family: system-ui, sans-serif; display: grid; gap: 24px; padding: 40px; background: #F6F8FC; }
+  .demo { padding: 40px; border-radius: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Reusable mark, defined once per page -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <mask id="sainus-cuts" maskUnits="userSpaceOnUse" x="0" y="10" width="100" height="100">
+      <path d="M50 14A46 46 0 1 0 50 106A46 46 0 1 0 50 14Z" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round">
+        <path d="M-2 44C28 22 58 60 102 34"/>
+        <path d="M-2 66C32 42 62 86 102 56"/>
+        <path d="M-2 88C34 64 66 108 102 78"/>
+      </g>
+    </mask>
+    <symbol id="sainus-mark" viewBox="0 10 100 100">
+      <g mask="url(#sainus-cuts)">
+        <rect x="-2" y="0" width="104" height="120" fill="#2F6FE0"/>
+        <path d="M-2 0H102V78C66 108 34 64 -2 88Z" fill="#3BA6EC"/>
+        <path d="M-2 0H102V56C62 86 32 42 -2 66Z" fill="#6FCBF7"/>
+        <path d="M-2 0H102V34C58 60 28 22 -2 44Z" fill="#8BEFF7"/>
+      </g>
+    </symbol>
+    <symbol id="sainus-mark-white" viewBox="0 10 100 100">
+      <g mask="url(#sainus-cuts)" fill="#fff">
+        <rect x="-2" y="0" width="104" height="120" fill-opacity="0.5"/>
+        <path d="M-2 0H102V78C66 108 34 64 -2 88Z" fill-opacity="0.66"/>
+        <path d="M-2 0H102V56C62 86 32 42 -2 66Z" fill-opacity="0.84"/>
+        <path d="M-2 0H102V34C58 60 28 22 -2 44Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- For dark backgrounds, like the site header -->
+<div class="demo" style="background: #141B7E">
+  <a class="sainus-logo" href="/" aria-label="Sainus.mn home">
+    <svg aria-hidden="true"><use href="#sainus-mark"/></svg>
+    <span class="sainus-logo__text">Sain<span>us.mn</span></span>
+  </a>
+</div>
+
+<!-- For white or light backgrounds -->
+<div class="demo" style="background: #FFFFFF">
+  <a class="sainus-logo sainus-logo--light" href="/" aria-label="Sainus.mn home" style="--mark: 64px">
+    <svg aria-hidden="true"><use href="#sainus-mark"/></svg>
+    <span class="sainus-logo__text">Sain<span>us.mn</span></span>
+  </a>
+</div>
+
+<!-- One colour -->
+<div class="demo" style="background: #1F5FC4">
+  <a class="sainus-logo sainus-logo--white" href="/" aria-label="Sainus.mn home">
+    <svg aria-hidden="true"><use href="#sainus-mark-white"/></svg>
+    <span class="sainus-logo__text">Sain<span>us.mn</span></span>
+  </a>
+</div>
+
+<!-- Stacked -->
+<div class="demo" style="background: #FFFFFF">
+  <a class="sainus-logo sainus-logo--light sainus-logo--stacked" href="/" aria-label="Sainus.mn home" style="--mark: 80px">
+    <svg aria-hidden="true"><use href="#sainus-mark"/></svg>
+    <span class="sainus-logo__text">Sain<span>us.mn</span></span>
+  </a>
+</div>
+
+</body>
+</html>

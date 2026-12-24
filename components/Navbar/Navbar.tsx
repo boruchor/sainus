@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Liquid from "@/components/Liquid/Liquid";
 import Roll from "@/components/Roll/Roll";
-import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Navbar.module.css";
 
 const LINKS = [
@@ -13,7 +12,7 @@ const LINKS = [
   { href: "#contact", label: "Холбоо барих" },
 ];
 
-const BRAND = "Sainus";
+const BRAND = "Sainus.mn";
 
 export default function Navbar({ showContact = true }: { showContact?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -99,10 +98,8 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
       >
         <div className={styles.bar}>
           <a href="#top" className={styles.logo} aria-label={BRAND} onClick={() => setOpen(false)}>
-            <BrandMark className={styles.mark} />
-            <span className={styles.word} aria-hidden="true">
-              <span>Sain</span><span className={styles.wordAccent}>us</span>
-            </span>
+            <img className={styles.logoDark} src="/logo/svg/sainus-logo-for-dark-backgrounds.svg" alt="" />
+            <img className={styles.logoLight} src="/logo/svg/sainus-logo-for-light-backgrounds.svg" alt="" />
           </a>
 
           <nav className={styles.nav} aria-label="Үндсэн цэс">

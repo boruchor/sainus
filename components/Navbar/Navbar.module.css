@@ -74,24 +74,20 @@
   transition: color 0.5s ease;
 }
 
-.mark {
-  width: 34px;
-  height: 34px;
-  flex: none;
+.logoDark,
+.logoLight {
   display: block;
+  width: clamp(130px, 13vw, 190px);
+  height: auto;
 }
-
-.word {
-  display: inline-flex;
-  font-family: var(--font-display);
-  font-weight: 750;
-  font-size: 22px;
-  letter-spacing: -0.045em;
-  line-height: 1.2;
-  color: var(--white);
+.logoLight {
+  display: none;
 }
-.wordAccent {
-  color: var(--sky);
+.header[data-open="true"] .logoDark {
+  display: none;
+}
+.header[data-open="true"] .logoLight {
+  display: block;
 }
 
 /* ───────── links ───────── */
