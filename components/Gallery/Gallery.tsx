@@ -92,11 +92,41 @@ const ITEMS: Item[] = [
 ];
 
 const GROUPS = [
-  { title: "Усны нөөцийн сав", keys: ["grp", "nerjin", "modular", "frp", "usnii", "product-40"] },
-  { title: "Өрхийн ус цэвэршүүлэгч", keys: ["shv5", "shat3", "existing-15", "existing-16", "product-47", "product-48"] },
-  { title: "Төвлөрсөн болон үйлдвэрийн систем", keys: ["factory", "product-46", "product-50", "product-51", "product-55"] },
-  { title: "Шүүлтүүр ба мембран", keys: ["product-42", "product-44", "product-53", "product-57"] },
-  { title: "Насос, клапан ба дагалдах хэрэгсэл", keys: ["product-43", "product-45", "product-49", "product-56", "product-58", "product-59", "product-60"] },
+  {
+    title: "Усны нөөцийн сав",
+    keys: ["grp", "nerjin", "modular", "frp", "usnii", "product-40"],
+  },
+  {
+    title: "Өрхийн ус цэвэршүүлэгч",
+    keys: [
+      "shv5",
+      "shat3",
+      "existing-15",
+      "existing-16",
+      "product-47",
+      "product-48",
+    ],
+  },
+  {
+    title: "Төвлөрсөн болон үйлдвэрийн систем",
+    keys: ["factory", "product-46", "product-50", "product-51", "product-55"],
+  },
+  {
+    title: "Шүүлтүүр ба мембран",
+    keys: ["product-42", "product-44", "product-53", "product-57"],
+  },
+  {
+    title: "Насос, клапан ба дагалдах хэрэгсэл",
+    keys: [
+      "product-43",
+      "product-45",
+      "product-49",
+      "product-56",
+      "product-58",
+      "product-59",
+      "product-60",
+    ],
+  },
   { title: "Хэт ягаан туяаны халдваргүйжүүлэлт", keys: ["product-54"] },
   { title: "Худаг ба цэвэрлэгээ", keys: ["drill", "clean1", "clean2"] },
 ];
@@ -172,7 +202,13 @@ export default function Gallery() {
 
   const go = useCallback((d: number) => {
     setView((v) =>
-      v ? { ...v, i: (v.i + d + ORDERED_ITEMS.length) % ORDERED_ITEMS.length, dir: d } : v,
+      v
+        ? {
+            ...v,
+            i: (v.i + d + ORDERED_ITEMS.length) % ORDERED_ITEMS.length,
+            dir: d,
+          }
+        : v,
     );
   }, []);
 
@@ -223,7 +259,7 @@ export default function Gallery() {
       data-in={shown}
     >
       <div className={styles.top}>
-        <h2 className={styles.heading}>Зургийн галерей</h2>
+        <h2 className={styles.heading} style={{fontSize:"42px"}}>Зургийн галерей</h2>
 
         <div className={styles.stat}>
           <span className={styles.statNum}>{count}</span>
@@ -237,7 +273,9 @@ export default function Gallery() {
             <h3 className={styles.groupTitle}>{group.title}</h3>
             <div className={styles.grid}>
               {group.keys.map((key) => {
-                const index = ORDERED_ITEMS.findIndex((item) => item.key === key);
+                const index = ORDERED_ITEMS.findIndex(
+                  (item) => item.key === key,
+                );
                 const item = ORDERED_ITEMS[index];
                 return (
                   <button
@@ -258,7 +296,9 @@ export default function Gallery() {
                       />
                     </span>
                     <span className={styles.cap}>
-                      <span className={styles.tag}>{item.tag === "Бүтээгдэхүүн" ? group.title : item.tag}</span>
+                      <span className={styles.tag}>
+                        {item.tag === "Бүтээгдэхүүн" ? group.title : item.tag}
+                      </span>
                       <span className={styles.capTitle}>{item.title}</span>
                     </span>
                   </button>

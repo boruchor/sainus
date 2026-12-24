@@ -103,7 +103,7 @@ export function CompanyAbout() {
     <section id="about" className={styles.light}>
       <div className={styles.wrap}>
         <p className={styles.eyebrow}>SAINUS.MN</p>
-        <h2>Бидний тухай</h2>
+        <h2 style={{ fontSize: "42px" }}>Бидний тухай</h2>
         <div className={styles.about}>
           <div>
             <p>
@@ -145,7 +145,7 @@ export function Projects() {
   return (
     <section id="projects" className={styles.dark}>
       <div className={styles.wrap}>
-        <h2>Хэрэгжүүлсэн төсөл</h2>
+        <h2 style={{ fontSize: "42px" }}>Хэрэгжүүлсэн төсөлүүд</h2>
         <div className={styles.projects}>
           {projects.map((project, i) => (
             <article key={project.title} className={styles.project}>

@@ -16,15 +16,71 @@ import styles from "./Partners.module.css";
   depth: how strongly it drifts with the pointer, dur: seconds per float cycle.
 */
 const PARTNERS = [
-  { key: "vontron", src: "/vontron.jpg", name: "Vontron", tag: "Шүүлтүүр", zoom: 1.5, fix: 1, k: 1, o: 0.14, depth: 30, dur: 7.4 },
-  { key: "ewater", src: "/ewater.PNG", name: "Ewater", tag: "Бараа бүтээгдэхүүн", zoom: 1, fix: 1.18, k: 0.86, o: -0.12, depth: 52, dur: 6.2 },
-  { key: "hidrotek", src: "/hidrotek.png", name: "Hidrotek", tag: "Бараа бүтээгдэхүүн", zoom: 1, fix: 1, k: 1.1, o: 0.08, depth: 22, dur: 8.2 },
-  { key: "aoli", src: "/aoli.PNG", name: "Aoli", tag: "Усны насос", zoom: 1.25, fix: 1, k: 0.9, o: -0.14, depth: 46, dur: 6.8 },
-  { key: "doori", src: "/doori.jpg", name: "Doori", tag: "Нөөцийн сав", zoom: 1.6, fix: 1, k: 1, o: 0.12, depth: 34, dur: 7.8 },
+  {
+    key: "vontron",
+    src: "/vontron.jpg",
+    name: "Vontron",
+    tag: "Шүүлтүүр",
+    zoom: 1.5,
+    fix: 1,
+    k: 1,
+    o: 0.14,
+    depth: 30,
+    dur: 7.4,
+  },
+  {
+    key: "ewater",
+    src: "/ewater.PNG",
+    name: "Ewater",
+    tag: "Бараа бүтээгдэхүүн",
+    zoom: 1,
+    fix: 1.18,
+    k: 0.86,
+    o: -0.12,
+    depth: 52,
+    dur: 6.2,
+  },
+  {
+    key: "hidrotek",
+    src: "/hidrotek.png",
+    name: "Hidrotek",
+    tag: "Бараа бүтээгдэхүүн",
+    zoom: 1,
+    fix: 1,
+    k: 1.1,
+    o: 0.08,
+    depth: 22,
+    dur: 8.2,
+  },
+  {
+    key: "aoli",
+    src: "/aoli.PNG",
+    name: "Aoli",
+    tag: "Усны насос",
+    zoom: 1.25,
+    fix: 1,
+    k: 0.9,
+    o: -0.14,
+    depth: 46,
+    dur: 6.8,
+  },
+  {
+    key: "doori",
+    src: "/doori.jpg",
+    name: "Doori",
+    tag: "Нөөцийн сав",
+    zoom: 1.6,
+    fix: 1,
+    k: 1,
+    o: 0.12,
+    depth: 34,
+    dur: 7.8,
+  },
 ];
 
 const TITLE = ["Бидний", "түншүүд"];
-const WAVE = "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
+const WAVE =
+  "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
 
 export default function Partners({ wave = true }: { wave?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,12 +95,20 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
   const [live, setLive] = useState(-1);
 
   /* a ring of water spreads from just under a disc */
-  const dropUnder = useCallback((i: number, strength: number, radius: number) => {
-    const el = plates.current[i];
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    water.current?.drop(r.left + r.width / 2, r.bottom + r.height * 0.07, strength, radius);
-  }, []);
+  const dropUnder = useCallback(
+    (i: number, strength: number, radius: number) => {
+      const el = plates.current[i];
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      water.current?.drop(
+        r.left + r.width / 2,
+        r.bottom + r.height * 0.07,
+        strength,
+        radius,
+      );
+    },
+    [],
+  );
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -65,7 +129,10 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => (stageVisible.current = e.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(
+      ([e]) => (stageVisible.current = e.isIntersecting),
+      { threshold: 0.2 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -86,7 +153,9 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
   /* each disc lands on the water as it appears, then keeps stirring it softly */
   useEffect(() => {
     if (!shown) return;
-    const timers = PARTNERS.map((_, i) => window.setTimeout(() => dropUnder(i, 420, 4), 1000 + i * 150));
+    const timers = PARTNERS.map((_, i) =>
+      window.setTimeout(() => dropUnder(i, 420, 4), 1000 + i * 150),
+    );
     let j = 0;
     const id = window.setInterval(() => {
       if (!stageVisible.current) return;
@@ -119,13 +188,25 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
     const dt = Math.max(now - last.current.t, 8);
     const speed = Math.hypot(dx, dy) / dt;
     last.current = { x: e.clientX, y: e.clientY, t: now };
-    if (speed > 0.06) water.current?.drop(e.clientX, e.clientY, Math.min(30 + speed * 70, 120), 2);
+    if (speed > 0.06)
+      water.current?.drop(
+        e.clientX,
+        e.clientY,
+        Math.min(30 + speed * 70, 120),
+        2,
+      );
 
     const s = stageRef.current;
     if (s) {
       const r = s.getBoundingClientRect();
-      s.style.setProperty("--px", (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-      s.style.setProperty("--py", (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+      s.style.setProperty(
+        "--px",
+        (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3),
+      );
+      s.style.setProperty(
+        "--py",
+        (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3),
+      );
     }
   };
 
@@ -145,10 +226,18 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
     >
       {wave && (
         <div className={styles.topWave} aria-hidden="true">
-          <svg className={`${styles.topWaveSvg} ${styles.topWaveBack}`} viewBox="0 0 2400 80" preserveAspectRatio="none">
+          <svg
+            className={`${styles.topWaveSvg} ${styles.topWaveBack}`}
+            viewBox="0 0 2400 80"
+            preserveAspectRatio="none"
+          >
             <path d={WAVE} />
           </svg>
-          <svg className={`${styles.topWaveSvg} ${styles.topWaveFront}`} viewBox="0 0 2400 80" preserveAspectRatio="none">
+          <svg
+            className={`${styles.topWaveSvg} ${styles.topWaveFront}`}
+            viewBox="0 0 2400 80"
+            preserveAspectRatio="none"
+          >
             <path d={WAVE} />
           </svg>
         </div>
@@ -158,11 +247,21 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
         <div className={styles.titleBlock}>
           <h2 className={styles.heading} aria-label={TITLE.join(" ")}>
             {TITLE.map((word, wi) => (
-              <span key={wi} className={`${styles.line} ${wi === 0 ? styles.lineA : styles.lineB}`} aria-hidden="true">
+              <span
+                key={wi}
+                className={`${styles.line} ${wi === 0 ? styles.lineA : styles.lineB}`}
+                aria-hidden="true"
+                style={{fontSize:"46px"}}
+              >
                 {Array.from(word).map((ch, ci) => {
                   const idx = n++;
                   return (
-                    <span key={ci} className={styles.char} style={{ "--i": idx } as React.CSSProperties}>
+                    <span
+                      key={ci}
+                      className={styles.char}
+                      style={{ "--i": idx } as React.CSSProperties}
+                      
+                    >
                       {ch}
                     </span>
                   );
@@ -170,16 +269,25 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
               </span>
             ))}
           </h2>
-          <p className={styles.lead}>Бид бараа бүтээгдэхүүнээ захиалан авдаг итгэмжлэгдсэн нийлүүлэгч байгууллагууд.</p>
+          <p className={styles.lead}>
+            Бид бараа бүтээгдэхүүнээ захиалан авдаг итгэмжлэгдсэн нийлүүлэгч
+            байгууллагууд.
+          </p>
         </div>
 
         <div className={styles.stat}>
-          <span className={styles.statNum}>{count}</span>
+          <span className={styles.statNum} style={{fontSize:"42px"}}>{count}</span>
           <span className={styles.statLabel}>байгууллага</span>
         </div>
       </div>
 
-      <div ref={stageRef} className={styles.stage} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} onPointerDown={(e) => water.current?.drop(e.clientX, e.clientY, 520, 4)}>
+      <div
+        ref={stageRef}
+        className={styles.stage}
+        onPointerMove={onPointerMove}
+        onPointerLeave={onPointerLeave}
+        onPointerDown={(e) => water.current?.drop(e.clientX, e.clientY, 520, 4)}
+      >
         <WaterCanvas ref={water} />
         <div className={styles.shade} aria-hidden="true" />
 

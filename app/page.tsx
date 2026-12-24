@@ -23,14 +23,16 @@ export default function Page() {
       <main>
         <Hero />
         <section className={styles.intro} aria-label="Танилцуулга">
-          <p className={styles.copy}>
-            Цэвэр усны шийдлийг эх үүсвэрээс хэрэглээ хүртэл цогцоор нь хүргэнэ.
-            Гүний худаг, усны нөөцийн сав, шүүлтүүрийн систем болон ариутгалын
-            үйлчилгээг таны хэрэгцээнд тохируулан санал болгоно.
-            <a className={styles.link} href="/uilchilgee">
+          <div className={styles.box}>
+            <a className={styles.link} href="/uilчилgee">
               Үйлчилгээтэй танилцах <span aria-hidden="true">↗</span>
             </a>
-          </p>
+            <p className={styles.copy}>
+            Цэвэр усны шийдлийг эх үүсвэрээс хэрэглээ хүртэл цогцоор нь хүргэнэ.
+            Гүний худаг, усны нөөцийн сав, шүүлтүүрийн систем болон ариутгалын
+              үйлчилгээг таны хэрэгцээнд тохируулан санал болгоно.
+            </p>
+          </div>
         </section>
         <Services contactHref={null} />
         <CompanyAbout />
