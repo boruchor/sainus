@@ -21,6 +21,7 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   const [dot, setDot] = useState({ x: 0, w: 0, on: false, snap: true });
   const links = showContact ? LINKS : LINKS.filter((link) => link.href !== "/#contact");
 
@@ -28,6 +29,11 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const firstMenuLink = useRef<HTMLAnchorElement>(null);
   const lastY = useRef(0);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   /* hide on the way down, return on the way up, compact once scrolled */
   useEffect(() => {
@@ -98,6 +104,7 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
         data-scrolled={scrolled}
         data-hidden={hidden && !open}
         data-open={open}
+        data-ready={ready}
       >
         <div className={styles.bar}>
           <a href="/#top" className={styles.logo} aria-label={BRAND} onClick={() => setOpen(false)}>

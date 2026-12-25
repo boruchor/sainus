@@ -7,9 +7,9 @@ import Footer from "@/components/Footer/Footer";
 import { FAQ, Contact } from "@/components/CompanyContent/CompanyContent";
 
 export const metadata: Metadata = {
-  title: "Үйлчилгээ | Сайн ус",
+  title: "Services | Sain Us",
   description:
-    "Гүний худаг, усны нөөцийн сав, усны шүүлтүүр, ариутгал халдваргүйтгэл. Сайн ус.",
+    "Deep wells, water storage tanks, filtration systems, and cleaning and disinfection services. Sain Us.",
 };
 
 export default function UilchilgeePage() {
