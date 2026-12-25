@@ -5,6 +5,7 @@ import Liquid from "@/components/Liquid/Liquid";
 import Roll from "@/components/Roll/Roll";
 import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Footer.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const MENU = [
   { href: "/uilchilgee", label: "Үйлчилгээ" },
@@ -24,6 +25,7 @@ const CONTACT = {
 };
 
 export default function Footer({ showContact = true }: { showContact?: boolean }) {
+  const { language } = useLanguage();
   const menu = showContact ? MENU : MENU.filter((item) => item.href !== "/#contact");
   const footerRef = useRef<HTMLElement>(null);
 
@@ -138,7 +140,7 @@ export default function Footer({ showContact = true }: { showContact?: boolean }
       </div>
 
       <div className={styles.legal}>
-        <p className={styles.copy}>© {new Date().getFullYear()} Сайн ус. Бүх эрх хуулиар хамгаалагдсан.</p>
+        <p className={styles.copy}>© {new Date().getFullYear()} {language === "en" ? "Sain Us. All rights reserved." : "Сайн ус. Бүх эрх хуулиар хамгаалагдсан."}</p>
         <button type="button" className={styles.toTop} data-liquid="" aria-label="Дээш буцах" onClick={toTop}>
           <Liquid />
           <span className={styles.toTopIcon} aria-hidden="true">

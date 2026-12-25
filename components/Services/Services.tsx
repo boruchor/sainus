@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Liquid from "@/components/Liquid/Liquid";
 import styles from "./Services.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const SERVICES = [
   {
@@ -340,6 +341,7 @@ const ART: Record<string, () => React.ReactElement> = {
 };
 
 export default function Services({ contactHref = "#contact" }: { contactHref?: string | null }) {
+  const { language } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
   const [count, setCount] = useState({ a: 0, b: 0 });
@@ -391,12 +393,13 @@ export default function Services({ contactHref = "#contact" }: { contactHref?: s
   };
 
   let n = 0;
+  const titleLines = language === "en" ? ["Our", "services"] : TITLE;
 
   return (
     <section id="services" ref={sectionRef} className={styles.section} data-in={shown}>
       <div className={styles.top}>
-        <h2 className={styles.heading} aria-label={TITLE.join(" ")}>
-          {TITLE.map((word, wi) => (
+        <h2 key={language} className={styles.heading} aria-label={titleLines.join(" ")}>
+          {titleLines.map((word, wi) => (
             <span key={wi} className={`${styles.line} ${wi === 0 ? styles.lineA : styles.lineB}`} aria-hidden="true">
               {Array.from(word).map((ch, ci) => {
                 const idx = n++;

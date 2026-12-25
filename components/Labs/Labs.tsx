@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import styles from "./Labs.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const LABS = [
   { src: "/erdem.jpg", name: "Шинжлэх ухааны академи", sub: "Монгол Улс" },
@@ -15,15 +16,18 @@ const LABS = [
 const TITLE = ["Усны шинжилгээ", "хийлгэдэг байгууллага"];
 
 export default function Labs() {
+  const { language } = useLanguage();
   return (
     <section id="labs" className={styles.section}>
       <div className={styles.top}>
         <h2 className={styles.heading}>
-          <span>{TITLE[0]}</span> <strong>{TITLE[1]}</strong>
+          <span>{language === "en" ? "Water testing" : TITLE[0]}</span>{" "}
+          <strong>{language === "en" ? "laboratories" : TITLE[1]}</strong>
         </h2>
         <p className={styles.lead}>
-          Нүдэнд тунгалаг харагдах ус ч шинжилгээ шаарддаг. Бид ундны усны
-          чанарыг итгэмжлэгдсэн лабораториудаар шинжлүүлдэг.
+          {language === "en"
+            ? "Even clear looking water needs testing. We have drinking water quality analyzed by accredited laboratories."
+            : "Нүдэнд тунгалаг харагдах ус ч шинжилгээ шаарддаг. Бид ундны усны чанарыг итгэмжлэгдсэн лабораториудаар шинжлүүлдэг."}
         </p>
       </div>
 

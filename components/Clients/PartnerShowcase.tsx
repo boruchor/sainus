@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./PartnerShowcase.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Partner = { name: string; logo?: string };
 
@@ -59,11 +60,15 @@ function PartnerRow({ partners }: { partners: Partner[] }) {
 }
 
 export default function PartnerShowcase({ partners }: { partners: Partner[] }) {
+  const { language } = useLanguage();
   const rows = Array.from({ length: Math.ceil(partners.length / 6) }, (_, i) => partners.slice(i * 6, i * 6 + 6));
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
-        <h2><span>Хамтран ажилладаг</span>{" "}<strong>байгууллагууд</strong></h2>
+        <h2 key={language}>
+          <span>{language === "en" ? "Trusted" : "Хамтран ажилладаг"}</span>{" "}
+          <strong>{language === "en" ? "suppliers" : "байгууллагууд"}</strong>
+        </h2>
         <div className={styles.rows}>
           {rows.map((row, i) => <PartnerRow key={i} partners={row} />)}
         </div>

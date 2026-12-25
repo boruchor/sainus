@@ -5,6 +5,7 @@ import Image from "next/image";
 import Liquid from "@/components/Liquid/Liquid";
 import WaterCanvas, { type WaterHandle } from "@/components/Hero/WaterCanvas";
 import styles from "./Partners.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 /*
   Logo files go in /public (rename them to match `src`, or edit `src` here).
@@ -83,6 +84,8 @@ const WAVE =
   "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
 
 export default function Partners({ wave = true }: { wave?: boolean }) {
+  const { language } = useLanguage();
+  const titleLines = language === "en" ? ["Our", "partners"] : TITLE;
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const water = useRef<WaterHandle>(null);
@@ -245,8 +248,8 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
 
       <div className={styles.top}>
         <div className={styles.titleBlock}>
-          <h2 className={styles.heading} aria-label={TITLE.join(" ")}>
-            {TITLE.map((word, wi) => (
+          <h2 key={language} className={styles.heading} aria-label={titleLines.join(" ")}>
+            {titleLines.map((word, wi) => (
               <span
                 key={wi}
                 className={`${styles.line} ${wi === 0 ? styles.lineA : styles.lineB}`}
@@ -270,8 +273,9 @@ export default function Partners({ wave = true }: { wave?: boolean }) {
             ))}
           </h2>
           <p className={styles.lead}>
-            Бид бараа бүтээгдэхүүнээ захиалан авдаг итгэмжлэгдсэн нийлүүлэгч
-            байгууллагууд.
+            {language === "en"
+              ? "We source our products from trusted supplier organizations."
+              : "Бид бараа бүтээгдэхүүнээ захиалан авдаг итгэмжлэгдсэн нийлүүлэгч байгууллагууд."}
           </p>
         </div>
 

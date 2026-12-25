@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./Clients.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Service = "install" | "clean" | "tank";
 
@@ -34,6 +35,8 @@ const TITLE = ["Үйлчилгээ үзүүлдэг", "байгууллагуу�
 const match = (i: number, f: Filter) => f === "all" || CLIENTS[i].services.includes(f);
 
 export default function Clients() {
+  const { language } = useLanguage();
+  const titleLines = language === "en" ? ["Organizations", "we serve"] : TITLE;
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
   const [inView, setInView] = useState(false);
@@ -78,8 +81,8 @@ export default function Clients() {
   return (
     <section id="clients" ref={ref} className={styles.section} data-in={shown}>
       <div className={styles.top}>
-        <h2 className={styles.heading} aria-label={TITLE.join(" ")}>
-          {TITLE.map((line, li) => (
+        <h2 key={language} className={styles.heading} aria-label={titleLines.join(" ")}>
+          {titleLines.map((line, li) => (
             <span key={li} className={li === 0 ? styles.lineA : styles.lineB} aria-hidden="true">
               {line.split(" ").map((word) => (
                 <span key={word} className={styles.word}>
