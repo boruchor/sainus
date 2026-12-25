@@ -70,7 +70,7 @@ export default function Footer({ showContact = true }: { showContact?: boolean }
         </h2>
 
         <div className={styles.side}>
-          <p className={styles.lede}>Худгаас цорго хүртэл — зураг төсөл, угсралт, засвар үйлчилгээг нэг дороос.</p>
+          <p className={styles.lede}>Худгаас цорго хүртэл. Зураг төсөл, угсралт, засвар үйлчилгээг нэг дороос.</p>
 
           {showContact && <div className={styles.actions}>
             <a href="#contact" className={styles.primary} data-liquid="">

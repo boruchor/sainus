@@ -444,7 +444,7 @@ export default function Gallery() {
                     <span className={styles.lbNum}>
                       {activeNum !== undefined ? language === "en" ? `Product No. ${activeNum}` : `Бүтээгдэхүүн № ${activeNum}` : active.tag}
                     </span>
-                    <p>{activeDesc ?? `${active.title} — Sainus компанийн ус хангамж, цэвэршүүлэлтийн шийдлийн нэг хэсэг.`}</p>
+                    <p>{activeDesc ?? `${active.title}. Sainus компанийн ус хангамж, цэвэршүүлэлтийн шийдлийн нэг хэсэг.`}</p>
                   </div>
                 </figcaption>
               </figure>

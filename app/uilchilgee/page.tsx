@@ -9,7 +9,7 @@ import { FAQ, Contact } from "@/components/CompanyContent/CompanyContent";
 export const metadata: Metadata = {
   title: "Үйлчилгээ | Сайн ус",
   description:
-    "Гүний худаг, усны нөөцийн сав, усны шүүлтүүр, ариутгал халдваргүйтгэл — Сайн ус.",
+    "Гүний худаг, усны нөөцийн сав, усны шүүлтүүр, ариутгал халдваргүйтгэл. Сайн ус.",
 };
 
 export default function UilchilgeePage() {
