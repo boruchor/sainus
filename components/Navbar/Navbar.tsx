@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Liquid from "@/components/Liquid/Liquid";
 import Roll from "@/components/Roll/Roll";
+import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Navbar.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const LINKS = [
   { href: "/uilchilgee", label: "Үйлчилгээ" },
@@ -12,9 +14,10 @@ const LINKS = [
   { href: "/#contact", label: "Холбоо барих" },
 ];
 
-const BRAND = "Sainus.mn";
+const BRAND = "Sainus";
 
 export default function Navbar({ showContact = true }: { showContact?: boolean }) {
+  const { language, toggle } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -98,8 +101,10 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
       >
         <div className={styles.bar}>
           <a href="/#top" className={styles.logo} aria-label={BRAND} onClick={() => setOpen(false)}>
-            <img className={styles.logoDark} src="/logo/svg/sainus-logo-for-dark-backgrounds.svg" alt="" />
-            <img className={styles.logoLight} src="/logo/svg/sainus-logo-for-light-backgrounds.svg" alt="" />
+            <BrandMark className={styles.mark} />
+            <span className={styles.word} aria-hidden="true">
+              <span>Sain</span><span className={styles.wordAccent}>us</span><span className={styles.wordDomain}>.mn</span>
+            </span>
           </a>
 
           <nav className={styles.nav} aria-label="Үндсэн цэс">
@@ -132,6 +137,9 @@ export default function Navbar({ showContact = true }: { showContact?: boolean }
           </nav>
 
           <div className={styles.actions}>
+            <button type="button" className={styles.language} onClick={toggle} aria-label={language === "mn" ? "Switch to English" : "Монгол хэл рүү шилжих"}>
+              {language === "mn" ? "EN" : "MN"}
+            </button>
             {showContact && (
               <a href="/#contact" className={styles.cta} data-liquid="">
                 <Liquid />

@@ -35,23 +35,44 @@
   max-width: calc(100vw - 32px);
 }
 
-.logoFill {
-  position: relative;
-  width: min(68vw, 580px);
-  opacity: 0.95;
-}
-.logoFill img {
-  display: block;
-  width: 100%;
+.brandMark {
+  flex: none;
+  width: clamp(48px, 10vw, 136px);
   height: auto;
 }
-.logoFill > img {
-  opacity: 0.22;
+
+.word {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: clamp(48px, 12.5vw, 180px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.outline,
+.fill {
+  display: block;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(169, 205, 242, 0.28);
 }
 .fill {
   position: absolute;
   inset: 0;
+  color: var(--white);
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+.accent {
+  color: var(--sky);
+}
+
+.domain {
+  color: inherit;
 }
 
 .count {

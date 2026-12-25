@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BrandMark from "@/components/Brand/BrandMark";
 import styles from "./Preloader.module.css";
 
 const DURATION = 1900;
@@ -79,10 +80,11 @@ export default function Preloader() {
 
       <div className={styles.center}>
         <div className={styles.lockup}>
-          <div className={styles.logoFill}>
-            <img src="/logo/svg/sainus-logo-for-dark-backgrounds.svg" alt="" />
+          <BrandMark className={styles.brandMark} />
+          <div className={styles.word}>
+            <span className={styles.outline}><span>Sain</span><span className={styles.accent}>us</span><span className={styles.domain}>.mn</span></span>
             <span className={styles.fill} ref={fillRef}>
-              <img src="/logo/svg/sainus-logo-for-dark-backgrounds.svg" alt="" />
+              <span>Sain</span><span className={styles.accent}>us</span><span className={styles.domain}>.mn</span>
             </span>
           </div>
         </div>

@@ -5,10 +5,11 @@ import Roll from "@/components/Roll/Roll";
 import Liquid from "@/components/Liquid/Liquid";
 import WaterCanvas, { type WaterHandle } from "./WaterCanvas";
 import styles from "./Hero.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const LINES = [
-  ["Цэвэр", "усны"],
-  ["бүрэн", "шийдэл"],
+  ["Үндэсний", "усны"],
+  ["цогц", "шийдэл"],
 ];
 
 const SERVICES = [
@@ -45,6 +46,8 @@ const BUBBLES = [
 const WAVE = "M0 46Q150 6 300 46" + "T600 46".repeat(1) + "T900 46T1200 46T1500 46T1800 46T2100 46T2400 46" + "V80H0Z";
 
 export default function Hero() {
+  const { language } = useLanguage();
+  const titleLines = language === "en" ? [["Complete", "water"], ["solutions", "for Mongolia"]] : LINES;
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const water = useRef<WaterHandle>(null);
@@ -205,8 +208,8 @@ export default function Hero() {
       </div>
 
       <div className={styles.content}>
-        <h1 ref={titleRef} className={styles.title} aria-label={LINES.map((l) => l.join(" ")).join(" ")}>
-          {LINES.map((words, li) => (
+        <h1 ref={titleRef} className={styles.title} aria-label={titleLines.map((l) => l.join(" ")).join(" ")}>
+          {titleLines.map((words, li) => (
             <span key={li} className={`${styles.line} ${li === 0 ? styles.lineA : styles.lineB}`} aria-hidden="true">
               {words.map((word, wi) => (
                 <span key={wi}>

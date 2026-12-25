@@ -28,6 +28,35 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background: var(--navy);
+  scrollbar-color: rgba(169, 205, 242, 0.72) rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+}
+
+* {
+  scrollbar-color: rgba(169, 205, 242, 0.72) rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(169, 205, 242, 0.72);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--sky);
+  background-clip: padding-box;
 }
 
 body {
@@ -79,5 +108,12 @@ button {
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 600px) {
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
   }
 }

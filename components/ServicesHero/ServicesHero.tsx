@@ -5,6 +5,7 @@ import Link from "next/link";
 import Liquid from "@/components/Liquid/Liquid";
 import Roll from "@/components/Roll/Roll";
 import styles from "./ServicesHero.module.css";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const LINES = [["Худгаас"], ["цорго", "хүртэл"]];
 const PILLS = [
@@ -25,6 +26,8 @@ const BUBBLES = [
 const WAVE = "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2400 46V80H0Z";
 
 export default function ServicesHero({ contactHref = "/#contact" }: { contactHref?: string }) {
+  const { language } = useLanguage();
+  const lines = language === "en" ? [["From"], ["source", "to tap"]] : LINES;
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -61,8 +64,8 @@ export default function ServicesHero({ contactHref = "/#contact" }: { contactHre
           <span aria-current="page">Үйлчилгээ</span>
         </nav>
 
-        <h1 className={styles.title} aria-label={LINES.map((l) => l.join(" ")).join(" ")}>
-          {LINES.map((words, li) => (
+        <h1 className={styles.title} aria-label={lines.map((l) => l.join(" ")).join(" ")}>
+          {lines.map((words, li) => (
             <span key={li} className={`${styles.line} ${li === 0 ? styles.lineA : styles.lineB}`} aria-hidden="true">
               {words.map((word, wi) => (
                 <span key={wi}>

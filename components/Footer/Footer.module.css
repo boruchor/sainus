@@ -357,10 +357,29 @@
   user-select: none;
 }
 
-.footerLogo {
-  display: block;
-  width: min(100%, clamp(220px, 45vw, 640px));
+.markIcon {
+  flex: none;
+  width: clamp(96px, 16vw, 220px);
   height: auto;
+}
+
+.markWord {
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 9vw, 126px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--white);
+}
+
+.markAccent {
+  color: var(--sky);
+}
+
+.markDomain {
+  color: inherit;
 }
 
 /* ───────── smaller screens ───────── */

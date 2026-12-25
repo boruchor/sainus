@@ -7,6 +7,13 @@ export const CATALOG = [
     "prod": true
   },
   {
+    "key": "product-41",
+    "src": "/media/catalog/product-41.jpg",
+    "title": "GRP усны нөөцийн сав",
+    "tag": "Бүтээгдэхүүн",
+    "prod": true
+  },
+  {
     "key": "product-42",
     "src": "/media/catalog/product-42.jpg",
     "title": "Урвуу осмосын мембран шүүлтүүр (RO мембран)",
@@ -77,6 +84,13 @@ export const CATALOG = [
     "prod": true
   },
   {
+    "key": "product-52",
+    "src": "/media/catalog/product-52.jpg",
+    "title": "Зэвэрдэггүй ган угсармал усны нөөцийн сав",
+    "tag": "Бүтээгдэхүүн",
+    "prod": true
+  },
+  {
     "key": "product-53",
     "src": "/media/catalog/product-53.jpg",
     "title": "PP Шүүлтүүр",
@@ -137,13 +151,15 @@ export const CATALOG = [
     "src": "/shvvltvr_1.jpg",
     "title": "Өрхийн усны шүүлтүүрийн систем",
     "tag": "Шүүлтүүр",
-    "prod": true
+    "prod": true,
+    "description": "Өрхийн хэрэглээний ундны усны шүүлтүүрийн систем. Шаталсан шүүлтүүрээр механик хольц болон усны амт, үнэрт нөлөөлөх бохирдлыг бууруулна."
   },
   {
     "key": "existing-16",
     "src": "/shvvltvr_2.jpg",
     "title": "Усны шүүлтүүрийн төхөөрөмж",
     "tag": "Шүүлтүүр",
-    "prod": true
+    "prod": true,
+    "description": "Ахуйн ус цэвэршүүлэх зориулалттай шүүлтүүрийн төхөөрөмж. Усны хэрэглээний цэгт суурилуулж, шүүсэн усаар хангана."
   }
 ];
