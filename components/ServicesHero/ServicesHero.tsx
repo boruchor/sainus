@@ -27,7 +27,7 @@ const WAVE = "M0 46Q150 6 300 46T600 46T900 46T1200 46T1500 46T1800 46T2100 46T2
 
 export default function ServicesHero({ contactHref = "/#contact" }: { contactHref?: string }) {
   const { language } = useLanguage();
-  const lines = language === "en" ? [["From"], ["source", "to tap"]] : LINES;
+  const lines = language === "en" ? [["From", "well"], ["to", "tap"]] : LINES;
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

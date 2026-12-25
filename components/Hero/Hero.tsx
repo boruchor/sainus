@@ -47,7 +47,7 @@ const WAVE = "M0 46Q150 6 300 46" + "T600 46".repeat(1) + "T900 46T1200 46T1500 
 
 export default function Hero() {
   const { language } = useLanguage();
-  const titleLines = language === "en" ? [["Complete", "water"], ["solutions", "for Mongolia"]] : LINES;
+  const titleLines = language === "en" ? [["Complete", "water"], ["solutions", "for", "Mongolia"]] : LINES;
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const water = useRef<WaterHandle>(null);
@@ -208,7 +208,7 @@ export default function Hero() {
       </div>
 
       <div className={styles.content}>
-        <h1 ref={titleRef} className={styles.title} aria-label={titleLines.map((l) => l.join(" ")).join(" ")}>
+        <h1 key={language} ref={titleRef} className={styles.title} aria-label={titleLines.map((l) => l.join(" ")).join(" ")}>
           {titleLines.map((words, li) => (
             <span key={li} className={`${styles.line} ${li === 0 ? styles.lineA : styles.lineB}`} aria-hidden="true">
               {words.map((word, wi) => (

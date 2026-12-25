@@ -127,12 +127,6 @@ function translate(root: ParentNode, language: Language) {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("mn");
   useEffect(() => {
-    const saved = localStorage.getItem("sainus-language");
-    const initial: Language = saved === "en" ? "en" : "mn";
-    setLanguage(initial);
-    document.documentElement.lang = initial;
-  }, []);
-  useEffect(() => {
     document.documentElement.lang = language;
     translate(document.body, language);
     const observer = new MutationObserver((records) => {
@@ -145,9 +139,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return () => observer.disconnect();
   }, [language]);
   const value = useMemo(() => ({ language, toggle: () => setLanguage((current) => {
-    const next = current === "mn" ? "en" : "mn";
-    localStorage.setItem("sainus-language", next);
-    return next;
+    return current === "mn" ? "en" : "mn";
   }) }), [language]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
